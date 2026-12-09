@@ -1,10 +1,16 @@
-// Posts a GitHub release's notes to Slack (#design-system) through an Incoming Webhook.
+// Announces a GitHub release in Slack (#design-system): its notes as a Markdown snippet, with a
+// comment that links to the release on GitHub, npm and Storybook. A snippet keeps the notes' headings,
+// lists and code blocks, which a message's mrkdwn can't show.
 //
-// In CI it reads the release from the workflow event (GITHUB_EVENT_PATH) and posts to SLACK_WEBHOOK_URL.
-// Locally, pass a release JSON file to preview the message without posting it:
+// Posting a snippet needs the Slack app's bot token (scope files:write) and the channel's id, with the
+// bot added to the channel: SLACK_BOT_TOKEN and SLACK_CHANNEL_ID. Without them, it falls back to a
+// message through the Incoming Webhook in SLACK_WEBHOOK_URL.
+//
+// In CI it reads the release from the workflow event (GITHUB_EVENT_PATH). Locally, pass a release JSON
+// file to preview the announcement without posting it:
 //   gh release view 0.2.8 --json tagName,name,body,url,isPrerelease > /tmp/release.json
 //   node .github/scripts/announce-release.mjs /tmp/release.json
-// Without SLACK_WEBHOOK_URL it only prints the payload (and a Block Kit Builder link to preview it)
+// Without any of the variables above it only prints what it would post
 
 import { readFileSync } from 'node:fs'
 
@@ -139,18 +145,63 @@ const buildPayload = release => {
   }
 }
 
-const main = async () => {
-  const release = normalize(readRelease())
-  const payload = buildPayload(release)
-  const webhook = process.env.SLACK_WEBHOOK_URL
+// -----------------------------------------------------------------------------
+// Snippet (Slack Web API)
+// -----------------------------------------------------------------------------
 
-  if (!webhook) {
-    if (process.env.GITHUB_ACTIONS) console.log('::warning::SLACK_WEBHOOK_URL is not set, so the release was not announced on Slack')
-    console.log(JSON.stringify(payload, null, 2))
-    console.log(`\nPreview: https://app.slack.com/block-kit-builder/#${encodeURIComponent(JSON.stringify({ blocks: payload.blocks }))}`)
-    return
+const slackApi = async (token, method, params) => {
+  const response = await fetch(`https://slack.com/api/${method}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: new URLSearchParams(params),
+  })
+  const result = await response.json()
+  if (!result.ok) throw new Error(`Slack ${method} failed: ${result.error}`)
+  return result
+}
+
+// The comment above the snippet: the version and its links, like the message's header and footer
+const buildSnippet = release => {
+  const version = release.tag.replace(/^v/, '')
+  const npmUrl = `https://www.npmjs.com/package/${pkg.name}/v/${version}`
+  const storybookUrl = pkg.homepage.replace(/^http:/, 'https:')
+  const title = `Design System v${version}${release.prerelease ? ' (pre-release)' : ''}`
+
+  return {
+    // A .md file shows as rendered Markdown in Slack
+    filename: `design-system-v${version}.md`,
+    title: `${title} release notes`,
+    content: release.body.trim() || '_No release notes._',
+    comment: [
+      `${release.prerelease ? '🧪' : '🚀'} *${title}*  ·  \`${pkg.name}@${version}\``,
+      `<${release.url}|Release on GitHub>  ·  <${npmUrl}|npm>  ·  <${storybookUrl}|Storybook>`,
+      '💬 Questions or feedback about this release? Reply in this thread.',
+    ].join('\n'),
   }
+}
 
+// Slack's upload flow: get an upload URL, send the file there, then share it in the channel
+const postSnippet = async ({ token, channel }, snippet) => {
+  const { upload_url: uploadUrl, file_id: fileId } = await slackApi(token, 'files.getUploadURLExternal', {
+    filename: snippet.filename,
+    length: String(Buffer.byteLength(snippet.content, 'utf8')),
+  })
+
+  const upload = await fetch(uploadUrl, { method: 'POST', body: snippet.content })
+  if (!upload.ok) throw new Error(`Uploading the snippet failed: ${upload.status} ${await upload.text()}`)
+
+  await slackApi(token, 'files.completeUploadExternal', {
+    files: JSON.stringify([{ id: fileId, title: snippet.title }]),
+    channel_id: channel,
+    initial_comment: snippet.comment,
+  })
+}
+
+// -----------------------------------------------------------------------------
+// Message (Incoming Webhook), the fallback
+// -----------------------------------------------------------------------------
+
+const postMessage = async (webhook, payload) => {
   const response = await fetch(webhook, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -158,7 +209,41 @@ const main = async () => {
   })
   const result = await response.text()
   if (!response.ok) throw new Error(`Slack answered ${response.status}: ${result}`)
-  console.log(`Announced v${release.tag.replace(/^v/, '')} on Slack`)
+}
+
+const warn = message => console.log(process.env.GITHUB_ACTIONS ? `::warning::${message}` : `Warning: ${message}`)
+
+const main = async () => {
+  const release = normalize(readRelease())
+  const version = release.tag.replace(/^v/, '')
+  const { SLACK_BOT_TOKEN: token, SLACK_CHANNEL_ID: channel, SLACK_WEBHOOK_URL: webhook } = process.env
+
+  if (token && channel) {
+    try {
+      await postSnippet({ token, channel }, buildSnippet(release))
+      console.log(`Announced v${version} on Slack, as a snippet`)
+      return
+    } catch (error) {
+      // A release is always announced: a snippet that fails (e.g. the bot isn't in the channel)
+      // falls back to the message
+      if (!webhook) throw error
+      warn(`The snippet couldn't be posted (${error.message}), so the release notes were posted as a message`)
+      await postMessage(webhook, buildPayload(release))
+      console.log(`Announced v${version} on Slack, as a message`)
+      return
+    }
+  }
+
+  if (webhook) {
+    warn('SLACK_BOT_TOKEN or SLACK_CHANNEL_ID is not set, so the release notes were posted as a message, not a snippet')
+    await postMessage(webhook, buildPayload(release))
+    console.log(`Announced v${version} on Slack, as a message`)
+    return
+  }
+
+  if (process.env.GITHUB_ACTIONS) warn('No Slack credentials are set, so the release was not announced on Slack')
+  const snippet = buildSnippet(release)
+  console.log(`Comment:\n${snippet.comment}\n\nSnippet (${snippet.filename}, "${snippet.title}"):\n${snippet.content}`)
 }
 
 main().catch(error => {

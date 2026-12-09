@@ -53,7 +53,8 @@ jobs:
 
   announce:
     needs: [build, storybook]
-    # Posts the release notes to #design-system on Slack once the package is on npm. Waits for Storybook so
+    # Posts the release notes to #design-system on Slack once the package is on npm, as a Markdown snippet
+    # (or as a message through the webhook, until the bot token and channel are set). Waits for Storybook so
     # the link opens the new version, but a failed Storybook deploy doesn't hold it back. A failed publish
     # (or a manual run, where build is skipped) does
     if: ${{ !cancelled() && needs.build.result == 'success' }}
@@ -65,4 +66,6 @@ jobs:
           node-version: 22
       - run: node .github/scripts/announce-release.mjs
         env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_DS_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ secrets.SLACK_DS_CHANNEL_ID }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_DS_WEBHOOK_URL }}

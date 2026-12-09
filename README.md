@@ -212,7 +212,7 @@ with server-side rendering.
     </td>
     <td align="center" valign="top">
       <a href="https://www.linkedin.com/in/margarida-souto/">
-        <img src="https://media.licdn.com/dms/image/v2/D4D03AQEcaE1XsSKlwQ/profile-displayphoto-crop_800_800/B4DZg86bqMHYAM-/0/1753368608251?e=1796256000&v=beta&t=uUhu-OXo-AAgVbYqJ-7GDltoL2ZLHA0wHQADvO_yoio" width="100px;" alt="Margarida Souto"/>
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQEcaE1XsSKlwQ/profile-displayphoto-crop_800_800/B4DZg86bqMHYAM-/0/1753368608251?e=1798675200&v=beta&t=K93_NIdma15UIfUrO7bBDOUJrJsBKso772B4suvCcIw" width="100px;" alt="Margarida Souto"/>
         <br />
         <sub><b>Margarida Souto</b></sub>
       </a>
