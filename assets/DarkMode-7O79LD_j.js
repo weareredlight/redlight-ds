@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{c as t,o as n}from"./blocks-Dg4IttFa.js";import{t as r}from"./jsx-runtime-ATHzeHXA.js";import{i,r as a}from"./react-Dyi61YEg.js";import{a as o,c as s,d as c,i as l,l as u,r as d,t as f,u as p}from"./CodeBlock-DwIlC6M4.js";var m,h,g,_,v,y;function b(){return(b=e((()=>{m=`<!-- Always dark -->
+import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{c as t,o as n}from"./blocks-Dg4IttFa.js";import{t as r}from"./jsx-runtime-ATHzeHXA.js";import{i,r as a}from"./react-Dyi61YEg.js";import{a as o,c as s,d as c,i as l,l as u,r as d,t as f,u as p}from"./CodeBlock-CjpzOGnr.js";var m,h,g,_,v,y;function b(){return(b=e((()=>{m=`<!-- Always dark -->
 <html data-rl-color-mode="dark">
 
 <!-- Follows the operating system's setting (CSS only) -->

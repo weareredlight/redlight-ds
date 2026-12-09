@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{c as t,o as n}from"./blocks-Dg4IttFa.js";import{t as r}from"./jsx-runtime-ATHzeHXA.js";import{i,r as a}from"./react-Dyi61YEg.js";import{a as o,c as s,d as c,i as l,l as u,r as d,s as f,t as p,u as m}from"./CodeBlock-DwIlC6M4.js";import{i as h,t as g}from"./utils-BhygqQhJ.js";import{n as _,t as v}from"./Flex-E_iIe-3y.js";import{n as y,t as b}from"./colors-DZrclXD-.js";var x,S,C,w;function T(){return(T=e((()=>{x=`.card {
+import{n as e}from"./rolldown-runtime-DkW27tQK.js";import{c as t,o as n}from"./blocks-Dg4IttFa.js";import{t as r}from"./jsx-runtime-ATHzeHXA.js";import{i,r as a}from"./react-Dyi61YEg.js";import{a as o,c as s,d as c,i as l,l as u,r as d,s as f,t as p,u as m}from"./CodeBlock-CjpzOGnr.js";import{i as h,t as g}from"./utils-BhygqQhJ.js";import{n as _,t as v}from"./Flex-E_iIe-3y.js";import{n as y,t as b}from"./colors-DZrclXD-.js";var x,S,C,w;function T(){return(T=e((()=>{x=`.card {
   color: var(--colors-neutral800);
   background: var(--colors-primary100);
   border: 1px solid var(--colors-primary300);
