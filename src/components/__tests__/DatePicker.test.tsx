@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import dayjs from 'dayjs'
-import { createRef } from 'react'
+import { createRef, useState } from 'react'
 
 import type { MouseEvent } from 'react'
 import type { CalendarProps } from 'react-calendar'
@@ -25,8 +25,6 @@ jest.mock('react-calendar', () => ({
 jest.mock('react-calendar/dist/shared/const.js', () => ({
   CALENDAR_TYPE_LOCALES: { gregory: ['en-US'] },
 }))
-
-type CalendarTileClassName = (args: { date: Date; view: string }) => string
 
 const dateInputProps = () => mockDateInput.mock.lastCall![0]
 const calendarProps = () => mockCalendar.mock.lastCall![0]
@@ -78,6 +76,53 @@ describe('DatePicker', () => {
     act(() => dateInputProps().onChange!(new Date(2024, 2, 15)))
 
     expect(onChange).toHaveBeenCalledWith('2024-03-15')
+  })
+
+  it('keeps a year typed digit by digit, which passes through the years 2, 20 and 202', () => {
+    // The parent gives back each value it gets, like a controlled form
+    const Controlled = ({ onChange }: { onChange: (value: string) => void }) => {
+      const [value, setValue] = useState('')
+      return <DatePicker name='birthday' value={value} onChange={next => { setValue(next); onChange(next) }} />
+    }
+    const onChange = jest.fn()
+    render(<Controlled onChange={onChange} />)
+
+    const typedYear = () => (dateInputProps().value as Date).getFullYear()
+    const years = [2, 20, 202, 2024]
+    years.forEach(year => {
+      const typed = new Date(2000, 2, 15)
+      typed.setFullYear(year)
+      act(() => dateInputProps().onChange!(typed))
+      // Read with new Date(y, m, d) or dayjs, the years 0 to 99 are 1900 to 1999: 2 became 1902
+      expect(typedYear()).toBe(year)
+    })
+
+    expect(onChange.mock.calls.map(([value]) => value))
+      .toEqual(['0002-03-15', '0020-03-15', '0202-03-15', '2024-03-15'])
+  })
+
+  it('reads the years before 100 in every mode', async () => {
+    const { rerender } = render(<DatePicker name='date' value='0002-03-15' onChange={jest.fn()} />)
+    expect(dayjs(dateInputProps().value as Date).format('YYYY-MM-DD')).toBe('0002-03-15')
+
+    rerender(<DatePicker name='date' mode='month' value='0020-03' onChange={jest.fn()} />)
+    expect(dayjs(dateInputProps().value as Date).format('YYYY-MM-DD')).toBe('0020-03-01')
+
+    rerender(<DatePicker name='date' mode='year' value='0099' onChange={jest.fn()} />)
+    expect(dayjs(dateInputProps().value as Date).format('YYYY-MM-DD')).toBe('0099-01-01')
+
+    rerender(
+      <DatePicker
+        name='date'
+        label='Week'
+        mode='week'
+        value='0050-06-15'
+        locale='pt-PT'
+        formatWeek={({ number, year, start }) => `${number}/${year} ${dayjs(start).format('YYYY-MM-DD')}`}
+        onChange={jest.fn()}
+      />,
+    )
+    expect(screen.getByRole('textbox', { name: 'Week' })).toHaveValue('24/50 0050-06-13')
   })
 
   it('reports an empty string when the typed date is cleared', () => {
@@ -201,35 +246,189 @@ describe('DatePicker', () => {
     expect(screen.getByRole('button', { name: 'Open calendar' })).toBeDisabled()
   })
 
-  it('as a week selector, highlights the days in the same week as the value', async () => {
-    render(<DatePicker name='week' value='2024-03-15' isWeekSelector onChange={jest.fn()} />)
-    await openCalendar()
+  describe('picking a week', () => {
+    const calendarWeek = () => (calendarProps().value as Date[])
+      .map(day => dayjs(day).format('YYYY-MM-DD HH:mm'))
 
-    const tileClassName = calendarProps().tileClassName as CalendarTileClassName
-    const sameWeek = tileClassName({ date: new Date(2024, 2, 12), view: 'month' })
-    const nextWeek = tileClassName({ date: new Date(2024, 2, 18), view: 'month' })
-
-    expect(sameWeek).toBe('selected-week')
-    expect(nextWeek).toBe('')
-  })
-
-  it('as a week selector, highlights the week as the locale counts it', async () => {
-    const tileClassName = async (locale: string, date: Date) => {
+    it('selects every day of the value\'s week, as the locale counts it', async () => {
+      // 2024-03-15 is a Friday. Its week is Sunday 10 to Saturday 16 in en-US,
+      // and Monday 11 to Sunday 17 in pt-PT
       const { unmount } = render(
-        <DatePicker name='week' value='2024-03-15' locale={locale} isWeekSelector onChange={jest.fn()} />,
+        <DatePicker name='week' mode='week' value='2024-03-15' locale='en-US' onChange={jest.fn()} />,
       )
       await openCalendar()
-      const className = (calendarProps().tileClassName as CalendarTileClassName)({ date, view: 'month' })
+      expect(calendarWeek()).toEqual(['2024-03-10 00:00', '2024-03-16 23:59'])
       unmount()
-      return className
-    }
 
-    // 2024-03-15 is a Friday. Its week is Sunday 10 to Saturday 16 in en-US,
-    // and Monday 11 to Sunday 17 in pt-PT
-    expect(await tileClassName('en-US', new Date(2024, 2, 10))).toBe('selected-week')
-    expect(await tileClassName('en-US', new Date(2024, 2, 17))).toBe('')
-    expect(await tileClassName('pt-PT', new Date(2024, 2, 10))).toBe('')
-    expect(await tileClassName('pt-PT', new Date(2024, 2, 17))).toBe('selected-week')
+      render(<DatePicker name='week' mode='week' value='2024-03-15' locale='pt-PT' onChange={jest.fn()} />)
+      await openCalendar()
+      expect(calendarWeek()).toEqual(['2024-03-11 00:00', '2024-03-17 23:59'])
+    })
+
+    it('selects no week when there is no value', async () => {
+      render(<DatePicker name='week' mode='week' onChange={jest.fn()} />)
+      await openCalendar()
+
+      expect(calendarProps().value).toBeNull()
+    })
+
+    it('reports the first day of a picked week and closes the calendar', async () => {
+      const onChange = jest.fn()
+      render(<DatePicker name='week' mode='week' locale='pt-PT' onChange={onChange} />)
+      await openCalendar()
+
+      act(() => calendarProps().onChange!(new Date(2024, 2, 15), clickEvent))
+
+      expect(onChange).toHaveBeenCalledWith('2024-03-11')
+      expect(screen.queryByRole('button', { name: 'This week' })).not.toBeInTheDocument()
+    })
+
+    it('shows the week numbers, and picks a week from its number', async () => {
+      const onChange = jest.fn()
+      render(<DatePicker name='week' mode='week' locale='pt-PT' onChange={onChange} />)
+      await openCalendar()
+
+      expect(calendarProps().showWeekNumbers).toBe(true)
+      act(() => calendarProps().onClickWeekNumber!(11, new Date(2024, 2, 11), clickEvent))
+
+      expect(onChange).toHaveBeenCalledWith('2024-03-11')
+    })
+
+    it('picks this week from the footer', async () => {
+      const onChange = jest.fn()
+      render(<DatePicker name='week' mode='week' locale='pt-PT' onChange={onChange} />)
+      const user = await openCalendar()
+
+      await user.click(screen.getByRole('button', { name: 'This week' }))
+
+      const monday = dayjs().subtract((dayjs().day() + 6) % 7, 'day')
+      expect(onChange).toHaveBeenCalledWith(monday.format('YYYY-MM-DD'))
+    })
+
+    it('shows the week in a read-only field and submits its first day', () => {
+      const { container } = render(
+        <DatePicker name='week' label='Week' mode='week' value='2024-03-15' locale='pt-PT' onChange={jest.fn()} />,
+      )
+
+      const field = screen.getByRole('textbox', { name: 'Week' })
+      expect(field).toHaveValue('11/03/2024 – 17/03/2024')
+      expect(field).toHaveAttribute('readonly')
+      expect(mockDateInput).not.toHaveBeenCalled()
+      expect(container.querySelector('input[type="hidden"]')).toHaveAttribute('value', '2024-03-11')
+    })
+
+    it('shows the week in the given format', () => {
+      render(
+        <DatePicker name='week' label='Week' mode='week' value='2024-03-15' locale='pt-PT' format='y-MM-dd' onChange={jest.fn()} />,
+      )
+
+      expect(screen.getByRole('textbox', { name: 'Week' })).toHaveValue('2024-03-11 – 2024-03-17')
+    })
+
+    it('shows the week as formatWeek gives it, with the number the calendar shows', () => {
+      const formatWeek = jest.fn(({ number, year }) => `Week ${number} - ${year}`)
+      render(
+        <DatePicker name='week' label='Week' mode='week' value='2026-12-09' locale='pt-PT' formatWeek={formatWeek} onChange={jest.fn()} />,
+      )
+
+      expect(screen.getByRole('textbox', { name: 'Week' })).toHaveValue('Week 50 - 2026')
+      const { start, end } = formatWeek.mock.lastCall![0]
+      expect([start, end].map(day => dayjs(day).format('YYYY-MM-DD'))).toEqual(['2026-12-07', '2026-12-13'])
+    })
+
+    it('opens the calendar from the field with the keyboard', async () => {
+      render(<DatePicker name='week' label='Week' mode='week' onChange={jest.fn()} />)
+      const user = userEvent.setup()
+
+      await user.click(screen.getByRole('textbox', { name: 'Week' }))
+      await user.keyboard('{Enter}')
+
+      expect(mockCalendar).toHaveBeenCalled()
+    })
+
+    it('is still picked with the deprecated isWeekSelector', async () => {
+      const onChange = jest.fn()
+      render(<DatePicker name='week' isWeekSelector locale='pt-PT' onChange={onChange} />)
+      await openCalendar()
+
+      act(() => calendarProps().onChange!(new Date(2024, 2, 15), clickEvent))
+
+      expect(onChange).toHaveBeenCalledWith('2024-03-11')
+    })
+  })
+
+  describe('picking a month', () => {
+    it('shows only the month and year fields, and the months in the calendar', async () => {
+      render(<DatePicker name='month' label='Month' mode='month' onChange={jest.fn()} />)
+      await openCalendar('Month, open calendar')
+
+      expect(dateInputProps().maxDetail).toBe('year')
+      expect(calendarProps().maxDetail).toBe('year')
+      expect(calendarProps().showWeekNumbers).toBe(false)
+    })
+
+    it('reads a YYYY-MM value as that month in any timezone', () => {
+      render(<DatePicker name='month' mode='month' value='2024-03' onChange={jest.fn()} />)
+
+      const value = dateInputProps().value as Date
+      expect([value.getFullYear(), value.getMonth(), value.getDate()]).toEqual([2024, 2, 1])
+    })
+
+    it('reports a typed or picked month as a YYYY-MM string', async () => {
+      const onChange = jest.fn()
+      render(<DatePicker name='month' mode='month' onChange={onChange} />)
+
+      act(() => dateInputProps().onChange!(new Date(2024, 2, 1)))
+      expect(onChange).toHaveBeenLastCalledWith('2024-03')
+
+      await openCalendar()
+      act(() => calendarProps().onChange!(new Date(2024, 10, 1), clickEvent))
+      expect(onChange).toHaveBeenLastCalledWith('2024-11')
+    })
+
+    it('picks this month from the footer', async () => {
+      const onChange = jest.fn()
+      render(<DatePicker name='month' mode='month' onChange={onChange} />)
+      const user = await openCalendar()
+
+      await user.click(screen.getByRole('button', { name: 'This month' }))
+
+      expect(onChange).toHaveBeenCalledWith(dayjs().format('YYYY-MM'))
+    })
+
+    it('leaves the day out of the given format', () => {
+      const { rerender } = render(<DatePicker name='month' mode='month' format='dd/MM/y' onChange={jest.fn()} />)
+      expect(dateInputProps().format).toBe('MM/y')
+
+      rerender(<DatePicker name='month' mode='month' format='y-MM-dd' onChange={jest.fn()} />)
+      expect(dateInputProps().format).toBe('y-MM')
+    })
+  })
+
+  describe('picking a year', () => {
+    it('shows only the year field, and the years in the calendar', async () => {
+      render(<DatePicker name='year' mode='year' format='dd/MM/y' onChange={jest.fn()} />)
+      await openCalendar()
+
+      expect(dateInputProps().maxDetail).toBe('decade')
+      expect(dateInputProps().format).toBe('y')
+      expect(calendarProps().maxDetail).toBe('decade')
+    })
+
+    it('reports a typed or picked year as a YYYY string', async () => {
+      const onChange = jest.fn()
+      render(<DatePicker name='year' mode='year' value='2024' onChange={onChange} />)
+
+      const value = dateInputProps().value as Date
+      expect([value.getFullYear(), value.getMonth(), value.getDate()]).toEqual([2024, 0, 1])
+
+      act(() => dateInputProps().onChange!(new Date(2025, 0, 1)))
+      expect(onChange).toHaveBeenLastCalledWith('2025')
+
+      const user = await openCalendar()
+      await user.click(screen.getByRole('button', { name: 'This year' }))
+      expect(onChange).toHaveBeenLastCalledWith(dayjs().format('YYYY'))
+    })
   })
 
   describe('with the inputs the library renders', () => {

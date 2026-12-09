@@ -6,7 +6,7 @@ import type { AccordionProps, AccordionGroupProps } from 'src/components/Accordi
 import type { AvatarProps } from 'src/components/Avatar'
 import type { ButtonProps } from 'src/components/Button'
 import type { CheckboxProps } from 'src/components/Checkbox'
-import type { DatePickerProps } from 'src/components/DatePicker'
+import type { DatePickerMode, DatePickerProps, DatePickerWeek } from 'src/components/DatePicker'
 import type { DialogProps } from 'src/components/Dialog'
 import type { GroupButtonsProps } from 'src/components/GroupButtons'
 import type { InputProps } from 'src/components/Input'
@@ -111,7 +111,9 @@ export type {
   AvatarProps,
   ButtonProps,
   CheckboxProps,
+  DatePickerMode,
   DatePickerProps,
+  DatePickerWeek,
   DialogProps,
   GroupButtonsProps,
   InputProps,

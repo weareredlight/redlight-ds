@@ -1,0 +1,71 @@
+// =============================================================================
+// v0.3.2 RELEASE PAGE
+// -----------------------------------------------------------------------------
+// The previews are .sb-unstyled, so the docs typography doesn't reach the live
+// components. Their own text (notes, labels) is styled here.
+// =============================================================================
+
+@use 'styles/typography';
+@use 'styles/media';
+
+// -----------------------------------------------------------------------------
+// Preview
+// -----------------------------------------------------------------------------
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-xxlg);
+  background: var(--colors-neutral100);
+  border-radius: var(--radii-md);
+  min-width: 0;
+
+  @include media.query(sm) {
+    padding: var(--space-lg);
+  }
+}
+
+.note {
+  @include typography.microCopy;
+  font-family: Roboto, sans-serif;
+  color: var(--colors-neutral700);
+}
+
+// -----------------------------------------------------------------------------
+// Pickers and their values
+// -----------------------------------------------------------------------------
+
+.pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xxlg);
+}
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xsm);
+}
+
+.readout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xsm);
+  margin: 0;
+}
+
+.label {
+  @include typography.subHeadingSmall;
+  font-family: Roboto, sans-serif;
+  color: var(--colors-neutral700);
+}
+
+.chip {
+  font-family: monospace;
+  font-size: var(--fontSizes-xsm);
+  padding: 1px var(--space-xsm);
+  border-radius: var(--radii-full);
+  background: var(--colors-white);
+  color: var(--colors-neutral700);
+}

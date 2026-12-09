@@ -5,11 +5,9 @@ import React, {
   useEffect, useImperativeHandle, useRef, useState,
 } from 'react'
 import Calendar from 'react-calendar'
-import { CALENDAR_TYPE_LOCALES } from 'react-calendar/dist/shared/const.js'
 import * as DateInput from 'react-date-picker'
 
-import type { CSSProperties } from 'react'
-import type { CalendarType } from 'react-calendar'
+import type { DatePickerProps } from './types'
 
 import Button from 'src/components/Button'
 import Label from 'src/components/shared/Label'
@@ -21,46 +19,21 @@ import {
 } from 'src/utils'
 
 import styles from './styles.module.scss'
+import {
+  formatShortWeekday,
+  getCalendarType,
+  getFieldsFormat,
+  MAX_DETAILS,
+  parseValue,
+  TODAY_LABELS,
+  VALUE_FORMATS,
+} from './utils'
+import { getWeek, startOfWeek } from './week'
+import WeekField from './WeekField'
 
 import 'react-date-picker/dist/DatePicker.css'
 
-export type DatePickerProps = {
-  name?: string
-  label?: string
-  error?: string | null
-  value?: string
-  onChange: (value: string) => void
-  isWeekSelector?: boolean
-  locale?: string
-  /** Shows the month and weekday names in the locale's language instead of English */
-  localizeNames?: boolean
-  /** Overrides the locale's field order, e.g. 'dd/MM/y' (Unicode tokens: d, dd, M, MM, y) */
-  format?: string
-  disabled?: boolean
-  fullWidth?: boolean
-  className?: string
-  style?: CSSProperties
-}
-
-// The first day of the week (0 = Sunday) of each react-calendar calendar type
-const FIRST_DAYS: Record<CalendarType, number> = {
-  gregory: 0,
-  hebrew: 0,
-  islamic: 6,
-  iso8601: 1,
-}
-
-// The same calendar type react-calendar picks for a locale. We pick it ourselves so the week
-// selector highlights the same week the calendar shows
-const getCalendarType = (locale: string) => (Object.entries(CALENDAR_TYPE_LOCALES)
-  .find(([, locales]) => locales?.includes(locale))?.[0] ?? 'iso8601') as CalendarType
-
-// Weekdays in three letters, e.g. "seg" instead of pt-PT's "segunda" and "seg." of pt-BR.
-// Only Latin-script names are cut; others, like Arabic, would lose their meaning
-const formatShortWeekday = (locale: string, day: Date) => {
-  const name = day.toLocaleDateString(locale, { weekday: 'short' }).replace(/\.$/, '')
-  return /^\p{Script=Latin}+$/u.test(name) ? name.slice(0, 3) : name
-}
+export type { DatePickerMode, DatePickerProps, DatePickerWeek } from './types'
 
 const DatePicker = React.forwardRef(({
   name,
@@ -68,7 +41,9 @@ const DatePicker = React.forwardRef(({
   error,
   value,
   onChange,
+  mode: modeProp,
   isWeekSelector = false,
+  formatWeek,
   locale: localeProp,
   localizeNames = false,
   format,
@@ -85,21 +60,18 @@ const DatePicker = React.forwardRef(({
   // After every render, since the library can render its inputs again (e.g. a new format)
   useEffect(() => setPickerInputsAria(fieldRef.current, ariaProps))
 
+  const mode = modeProp ?? (isWeekSelector ? 'week' : 'day')
   const locale = resolveLocale(localeProp)
   // The fields are numbers, so they follow the locale. The names are in English unless asked
   const namesLocale = localizeNames ? locale : 'en-US'
   const calendarType = getCalendarType(locale)
-  const startOfWeek = (day: Date | string) => {
-    const offset = (dayjs(day).day() - FIRST_DAYS[calendarType] + 7) % 7
-    return dayjs(day).subtract(offset, 'day').startOf('day')
-  }
 
-  // A 'YYYY-MM-DD' string given to the libraries is read as UTC midnight, which is the previous
-  // day anywhere west of UTC. dayjs reads it as local midnight
-  const date = value ? dayjs(value).toDate() : null
+  const date = value ? parseValue(value) : null
+  const week = mode === 'week' && date ? getWeek(date, calendarType) : null
 
   const change = (next: Date | null) => {
-    onChange(next ? dayjs(next).format('YYYY-MM-DD') : '')
+    const day = next && mode === 'week' ? startOfWeek(next, calendarType) : dayjs(next)
+    onChange(next ? day.format(VALUE_FORMATS[mode]) : '')
   }
 
   const select = (next: Date | null) => {
@@ -123,23 +95,37 @@ const DatePicker = React.forwardRef(({
         {/* The calendar lines up with the whole field, not only with its button */}
         <Popover.Anchor asChild>
           <div ref={fieldRef} className={cx(styles.field, isOpen && styles.isOpen)}>
-            <DateInput.DatePicker
-              name={name}
-              onChange={next => change(next as Date | null)}
-              value={date}
-              disabled={disabled}
-              // The date is split into day, month and year fields. Each one has the field's label
-              dayAriaLabel={label ? `${label}, day` : 'Day'}
-              monthAriaLabel={label ? `${label}, month` : 'Month'}
-              yearAriaLabel={label ? `${label}, year` : 'Year'}
-              nativeInputAriaLabel={label}
-              // The calendar is ours (below), so it can have a footer and render in a portal
-              disableCalendar
-              openCalendarOnFocus={false}
-              clearIcon={null}
-              locale={locale}
-              format={format}
-            />
+            {mode === 'week' ? (
+              <WeekField
+                name={name}
+                label={label}
+                week={week}
+                formatWeek={formatWeek}
+                locale={locale}
+                format={format}
+                disabled={disabled}
+                onOpen={() => setIsOpen(true)}
+              />
+            ) : (
+              <DateInput.DatePicker
+                name={name}
+                onChange={next => change(next as Date | null)}
+                value={date}
+                disabled={disabled}
+                // The date is split into day, month and year fields. Each one has the field's label
+                dayAriaLabel={label ? `${label}, day` : 'Day'}
+                monthAriaLabel={label ? `${label}, month` : 'Month'}
+                yearAriaLabel={label ? `${label}, year` : 'Year'}
+                nativeInputAriaLabel={label}
+                // The calendar is ours (below), so it can have a footer and render in a portal
+                disableCalendar
+                openCalendarOnFocus={false}
+                clearIcon={null}
+                locale={locale}
+                format={getFieldsFormat(mode, format)}
+                maxDetail={MAX_DETAILS[mode]}
+              />
+            )}
             <Popover.Trigger
               className={styles.fieldButton}
               aria-label={label ? `${label}, open calendar` : 'Open calendar'}
@@ -152,7 +138,7 @@ const DatePicker = React.forwardRef(({
 
         <Popover.Portal>
           <Popover.Content
-            className={styles.calendar}
+            className={cx(styles.calendar, mode === 'week' && styles.weekMode)}
             align='start'
             sideOffset={4}
             collisionPadding={8}
@@ -166,11 +152,16 @@ const DatePicker = React.forwardRef(({
             }}
           >
             <Calendar
-              value={date}
+              // A week is a range, so all its days are selected
+              value={week ? [week.start, week.end] : date}
               onChange={next => select(next as Date | null)}
               locale={namesLocale}
               // From the locale, not namesLocale: English names keep the locale's first weekday
               calendarType={calendarType}
+              maxDetail={MAX_DETAILS[mode]}
+              // A week is also picked from its number
+              showWeekNumbers={mode === 'week'}
+              onClickWeekNumber={(_, day) => select(day)}
               prevLabel={<ChevronLeftIcon size={ICON_SIZE} />}
               nextLabel={<ChevronRightIcon size={ICON_SIZE} />}
               prevAriaLabel='Previous'
@@ -186,12 +177,6 @@ const DatePicker = React.forwardRef(({
               formatMonth={(_, day) => day.toLocaleDateString(namesLocale, {
                 month: 'long',
               })}
-              tileClassName={({ date: day, view }) => {
-                const isSameWeek = startOfWeek(day).isSame(startOfWeek(date ?? new Date()))
-                return view === 'month' && isWeekSelector && isSameWeek
-                  ? 'selected-week'
-                  : ''
-              }}
             />
             <div className={styles.footer}>
               <Button
@@ -207,7 +192,7 @@ const DatePicker = React.forwardRef(({
                 className={styles.footerButton}
                 onClick={() => select(new Date())}
               >
-                Today
+                {TODAY_LABELS[mode]}
               </Button>
             </div>
           </Popover.Content>

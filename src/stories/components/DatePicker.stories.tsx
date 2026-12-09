@@ -40,7 +40,7 @@ const meta = {
         excludeDecorators: true,
       },
       description: {
-        component: 'Date Picker is a component that allows users to select a date from a calendar.'
+        component: 'Date Picker is a component that allows users to select a day, a week, a month or a year from a calendar.'
       },
     },
   },
@@ -51,6 +51,10 @@ const meta = {
     onChange: fn(),
   },
   argTypes: {
+    mode: {
+      control: 'inline-radio',
+      options: ['day', 'week', 'month', 'year'],
+    },
     disabled: {
       control: 'boolean',
     },
@@ -116,12 +120,70 @@ export const CustomFormat: Story = {
 export const WeekSelector: Story = {
   args: {
     label: 'Select a week',
-    isWeekSelector: true,
+    mode: 'week',
   },
   parameters: {
     docs: {
       description: {
-        story: 'You can highlight the selected week by setting the `isWeekSelector` prop to `true`.',
+        story: 'With `mode=\'week\'`, the calendar picks a whole week: pointing at a day shows its week, and a week can also be picked from its number. The week starts on the locale\'s first day, the field shows its first and last days, and the value is the first day as `YYYY-MM-DD`. A value on any day of the week selects that week.',
+      },
+    },
+  },
+}
+
+export const CustomWeekFormat: Story = {
+  args: {
+    label: 'Select a week',
+    mode: 'week',
+    formatWeek: ({ number, year }) => `Week ${number} - ${year}`,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: '`formatWeek` sets the text the field shows for a week. It gets the week\'s `number`, as the calendar shows it, the `year` it is counted in, and its `start` and `end` days. The value stays the first day as `YYYY-MM-DD`.',
+      },
+      // Storybook shows a function prop as `() => {}`, so the example is written out
+      source: {
+        code: `const [week, setWeek] = useState('2026-12-07')
+
+<DatePicker
+  name='week'
+  label='Select a week'
+  mode='week'
+  value={week}
+  onChange={setWeek}
+  formatWeek={({ number, year }) => \`Week \${number} - \${year}\`}
+/>`,
+      },
+    },
+  },
+}
+
+export const MonthSelector: Story = {
+  args: {
+    label: 'Select a month',
+    mode: 'month',
+    value: today.slice(0, 7),
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'With `mode=\'month\'`, the field has only the month and the year, the calendar opens on the months, and the value is `YYYY-MM`.',
+      },
+    },
+  },
+}
+
+export const YearSelector: Story = {
+  args: {
+    label: 'Select a year',
+    mode: 'year',
+    value: today.slice(0, 4),
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'With `mode=\'year\'`, the field has only the year, the calendar opens on the years, and the value is `YYYY`.',
       },
     },
   },
