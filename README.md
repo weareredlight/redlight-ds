@@ -10,8 +10,9 @@
 
 https://weareredlight.github.io/redlight-ds
 
-What changed in each version: the [GitHub releases](https://github.com/weareredlight/redlight-ds/releases),
-and the *Latest Release* and *Major Releases* sections in Storybook.
+What changed in each version: the [GitHub releases](https://github.com/weareredlight/redlight-ds/releases).
+Each one links to a Storybook page that shows its changes live; the *Latest Release* and *Major Releases* sections
+are in the sidebar, and every release page links to the others.
 
 ## Requirements
 

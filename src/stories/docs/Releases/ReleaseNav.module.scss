@@ -1,0 +1,157 @@
+// =============================================================================
+// RELEASE NAVIGATION
+// -----------------------------------------------------------------------------
+// Below the card of every release page, as wide as the card. It's .sb-unstyled,
+// so the docs styles for links and text don't reach it: its text is styled here.
+// =============================================================================
+
+@use 'styles/typography';
+@use 'styles/media';
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-top: var(--space-xxlg);
+  font-family: Roboto, sans-serif;
+}
+
+// -----------------------------------------------------------------------------
+// Previous and next
+// -----------------------------------------------------------------------------
+
+.arrows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+
+  @include media.query(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border: 1px solid var(--colors-neutral300);
+  border-radius: var(--radii-sm);
+  background-color: var(--colors-white);
+  color: var(--colors-neutral700);
+  text-decoration: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  svg {
+    flex-shrink: 0;
+    color: var(--colors-primary);
+  }
+
+  &:hover {
+    border-color: var(--colors-primary400);
+    box-shadow: var(--shadows-cardShadow);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--colors-primary300);
+  }
+}
+
+// The next release sits on the right, its text aligned with its arrow
+.next {
+  grid-column: 2;
+  justify-content: flex-end;
+  text-align: right;
+
+  @include media.query(sm) {
+    grid-column: 1;
+  }
+}
+
+.arrowText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxxsm);
+  min-width: 0;
+}
+
+.arrowLabel {
+  @include typography.microCopy;
+  color: var(--colors-neutral);
+}
+
+.arrowTitle {
+  @include typography.textBlock;
+  font-weight: var(--fontWeights-md);
+  color: var(--colors-neutral800);
+}
+
+// -----------------------------------------------------------------------------
+// All releases
+// -----------------------------------------------------------------------------
+
+.versions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xsm);
+}
+
+.versionsLabel {
+  @include typography.subHeadingSmall;
+  color: var(--colors-neutral700);
+  margin-right: var(--space-xxsm);
+}
+
+.version {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxsm);
+  padding: var(--space-xxxsm) var(--space-xsm);
+  border: 1px solid var(--colors-neutral300);
+  border-radius: var(--radii-full);
+  font-size: var(--fontSizes-xsm);
+  font-variant-numeric: tabular-nums;
+  color: var(--colors-neutral700);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--colors-primary400);
+    color: var(--colors-primary);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--colors-primary300);
+  }
+}
+
+// The page you're on
+.current {
+  border-color: var(--colors-primary);
+  background-color: var(--colors-primary);
+  color: var(--colors-onPrimary);
+
+  &:hover {
+    color: var(--colors-onPrimary);
+  }
+}
+
+.major {
+  font-size: var(--fontSizes-xxsm);
+  font-weight: var(--fontWeights-md);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+.github {
+  @include typography.microCopy;
+  margin-left: auto;
+  color: var(--colors-primary);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

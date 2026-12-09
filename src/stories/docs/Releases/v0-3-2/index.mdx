@@ -1,0 +1,83 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import ReleaseNav from '../ReleaseNav'
+
+import {
+  Doc,
+  DocHeader,
+  DocBody,
+  DocCodeBlock,
+  DocSeparator
+} from 'src/stories/docs/document';
+
+import {
+  MonthAndYear,
+  Week,
+  WeekMigration,
+} from './snippets'
+
+import {
+  MonthAndYearDemo,
+  TypingDemo,
+  WeekDemo,
+} from './Demos'
+
+{/* The id keeps the page's URL (releases-v0-3-2--how-to-use), which the release notes link to.
+Don't change it when renaming the title. When the next release comes out, move this page to
+'Releases/v0.3.2' with tags={['hidden']}, like 0.3.1. Major releases (0.x.0) go to 'Major Releases' instead */}
+<Meta title='Latest Release/v0.3.2' id='releases-v0-3-2' />
+
+<Doc>
+  <DocHeader>
+    <h2>What's new in 0.3.2</h2>
+    <p>Release 0.3.2</p>
+  </DocHeader>
+
+  <DocBody>
+    <h3>Pick a month, a year or a week, and type the year again</h3>
+    <p><code>DatePicker</code> can now pick a month or a year, and picking a week works much better. This release also fixes a bug: typing the year digit by digit turned it into a year in the 1900s. Everything on this page is live: these are the components of this version.</p>
+    <p>The full list of changes is in the <a href="https://github.com/weareredlight/redlight-ds/releases/tag/0.3.2" target='_blank'>release notes</a>.</p>
+    <br />
+    <DocSeparator />
+    <br />
+
+    <span className="sub-heading">Before you upgrade</span>
+    <p>Only week pickers change. No component, prop or export was removed.</p>
+    <ul>
+      <li><p><b><code>isWeekSelector</code> is deprecated:</b> it still works, and does the same as the new <code>mode='week'</code>.</p></li>
+      <li><p><b>A week picker reports the week's first day:</b> <code>onChange</code> used to get the day that was clicked. Any day of a week still selects that week as the <code>value</code>.</p></li>
+      <li><p><b>The week field can't be typed in:</b> it shows the week, and the calendar picks it.</p></li>
+    </ul>
+    <DocCodeBlock code={WeekMigration} language='tsx' title='Week pickers' />
+    <br />
+    <DocSeparator />
+    <br />
+
+    <span className="sub-heading">Pick a month or a year</span>
+    <p>The new <code>mode</code> prop sets what a <code>DatePicker</code> picks: <code>'day'</code> (the default), <code>'week'</code>, <code>'month'</code> or <code>'year'</code>. A month picker has only the month and year fields, and its value is <code>YYYY-MM</code>. A year picker has only the year field, and its value is <code>YYYY</code>. The footer's button picks this month, or this year.</p>
+    <MonthAndYearDemo />
+    <DocCodeBlock code={MonthAndYear} language='tsx' />
+    <br />
+
+    <span className="sub-heading">Pick a week</span>
+    <ul>
+      <li><p><b>The whole week lights up</b> when you point at a day, and the selected week is one band.</p></li>
+      <li><p><b>Week numbers:</b> a column on the left, and clicking one picks that week.</p></li>
+      <li><p><b>The field shows the week:</b> its first and last days, or your own text with <code>formatWeek</code>, which gets the week's <code>number</code>, <code>year</code>, <code>start</code> and <code>end</code>.</p></li>
+      <li><p><b>The week starts on the locale's first day:</b> Monday in Portugal, Sunday in the US. Week numbers and years are counted the way that calendar counts them: in en-US, the week of 30 December 2026 is week 1 of 2027.</p></li>
+      <li><p><b>No week is selected when there is no value.</b> The current week used to look selected.</p></li>
+    </ul>
+    <WeekDemo />
+    <DocCodeBlock code={Week} language='tsx' />
+    <br />
+    <DocSeparator />
+    <br />
+
+    <span className="sub-heading">Fixed: typing the year</span>
+    <p>When the year was typed one digit at a time, the first digit made a date in the year 1 to 9 (e.g. <code>'0001-05-20'</code>). The <code>DatePicker</code> read that value back as 1901, so the year couldn't be typed. Every year now stays as it's typed. Picking the date in the calendar wasn't affected.</p>
+    <TypingDemo />
+  </DocBody>
+</Doc>
+
+{/* Outside the page's card, below it */}
+<ReleaseNav current='0.3.2' />

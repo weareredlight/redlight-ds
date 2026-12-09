@@ -16,8 +16,13 @@ $outside-previews: ':not(:global(.sb-unstyled) *)';
   background-color: var(--colors-white);
   box-shadow: var(--shadows-mainShadow);
   border-radius: var(--radii-xlg);
-  min-height: 100%;
   overflow: hidden;
+
+  // Fills the frame on short pages. Not when something follows the card (the release pages'
+  // navigation): it would take the whole height and push that content out of the docs frame
+  &:only-child {
+    min-height: 100%;
+  }
 
   h1,
   h2,

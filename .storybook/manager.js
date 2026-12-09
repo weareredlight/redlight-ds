@@ -92,6 +92,15 @@ const expandGroups = () => {
 
 new MutationObserver(expandGroups).observe(document.body, { childList: true, subtree: true });
 
+// Pages tagged 'hidden' (the release pages that are neither the latest nor a major one) stay out of
+// the sidebar. They're still in the index, so their URLs keep working: the GitHub release notes
+// and the links at the bottom of every release page (ReleaseNav) lead to them
+addons.register('redlight-ds/hidden-pages', (api) => {
+  api.experimental_setFilters({
+    'redlight-ds/hidden-pages': (item) => !item.tags?.includes('hidden'),
+  });
+});
+
 addons.register('redlight-ds/hide-panel', (api) => {
   api.on(CURRENT_STORY_WAS_SET, ({ storyId }) => {
     const shouldHide = STORIES_WITHOUT_PANEL.includes(storyId);

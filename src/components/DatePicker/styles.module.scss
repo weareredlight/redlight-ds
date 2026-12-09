@@ -18,6 +18,26 @@
   gap: var(--space-xxxsm);
 
   @include picker.field('react-date-picker');
+
+  // The read-only field of a week picker. Below the button's click area, so a click opens the
+  // calendar; it takes focus from the keyboard
+  .weekField {
+    flex-grow: 1;
+    min-width: 0;
+    width: 196px;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font: inherit;
+    color: inherit;
+
+    &::placeholder {
+      color: var(--colors-neutral);
+      opacity: 1;
+    }
+  }
 }
 
 // =============================================================================
@@ -142,9 +162,8 @@
     font-weight: var(--fontWeights-md);
   }
 
-  // selected day, and the selected week of a week selector
-  button:global(.react-calendar__tile--active),
-  button:global(.selected-week) {
+  // the selected day, month or year, and every day of the selected week
+  button:global(.react-calendar__tile--active) {
     background-color: var(--colors-primary);
     border-color: var(--colors-primary);
     color: var(--colors-onPrimary);
@@ -155,6 +174,67 @@
 
     &:active {
       background-color: var(--colors-primary700);
+    }
+  }
+}
+
+// =============================================================================
+// WEEK PICKER
+// -----------------------------------------------------------------------------
+// The days are rows of 7 buttons in one container, so the nth row is the
+// buttons 7n - 6 to 7n. A week is drawn as one band: square inside, rounded at
+// both ends. Pointing at, or focusing, a day or a week number shows its week.
+// =============================================================================
+
+$week-rows: 6;
+
+@function week-row($row) {
+  @return ':nth-child(n + #{7 * $row - 6}):nth-child(-n + #{7 * $row})';
+}
+
+:where(.calendar).weekMode {
+  // 8 columns: the week numbers and the 7 days
+  :global(.react-calendar) {
+    width: 288px;
+  }
+
+  button:global(.react-calendar__month-view__days__day) {
+    border-radius: 0;
+
+    &:nth-child(7n + 1) {
+      border-start-start-radius: var(--radii-xsm);
+      border-end-start-radius: var(--radii-xsm);
+    }
+
+    &:nth-child(7n) {
+      border-start-end-radius: var(--radii-xsm);
+      border-end-end-radius: var(--radii-xsm);
+    }
+  }
+
+  // The week numbers, quieter than the days. Squares, like the days, so each lines up with its row
+  :global(.react-calendar__month-view__weekNumbers) button {
+    aspect-ratio: 1;
+    font-size: var(--fontSizes-xsm);
+    color: var(--colors-neutral);
+
+    &:hover {
+      color: var(--colors-neutral700);
+    }
+  }
+
+  @for $row from 1 through $week-rows {
+    $days: ':global(.react-calendar__month-view__days)';
+    $week-number: ':global(.react-calendar__month-view__weekNumbers) > :nth-child(#{$row})';
+    $day: 'button#{week-row($row)}';
+
+    #{$days}:has(> #{$day}:is(:hover, :focus-visible)) > #{$day},
+    :global(.react-calendar__month-view):has(#{$week-number}:is(:hover, :focus-visible)) #{$days} > #{$day} {
+      background-color: var(--colors-neutral200);
+
+      &:global(.react-calendar__tile--active) {
+        background-color: var(--colors-primary600);
+      }
     }
   }
 }

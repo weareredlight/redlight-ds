@@ -1,5 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 
+import ReleaseNav from '../ReleaseNav'
+
 import {
   Doc,
   DocHeader,
@@ -89,3 +91,6 @@ import { TokensDemo, ClassNamesDemo, MigrationTable } from './Demos'
     </ul>
   </DocBody>
 </Doc>
+
+{/* Outside the page's card, below it */}
+<ReleaseNav current='0.2.0' />
