@@ -31,6 +31,10 @@ const meta = {
     disabled: {
       control: 'boolean',
     },
+    state: {
+      control: 'radio',
+      options: ['null', 'error'],
+    },
     fullWidth: {
       control: 'boolean',
     },
@@ -88,6 +92,32 @@ export const Disabled: Story = {
         story: 'A disabled Upload cannot open the file picker.',
       },
     },
+  },
+}
+
+export const Error: Story = {
+  args: {
+    id: 'error-upload-example',
+    state: 'error',
+    errorMsg: 'The file must be smaller than 50mb',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'With `state="error"` the field turns red and shows `errorMsg` below it. In the large size, the message takes the place of the description.',
+      },
+    },
+  },
+}
+
+export const LargeError: Story = {
+  args: {
+    size: 'large',
+    id: 'large-error-upload-example',
+    placeholder: 'Something went wrong...',
+    description: 'Max. 50mb',
+    state: 'error',
+    errorMsg: 'The file must be smaller than 50mb',
   },
 }
 
