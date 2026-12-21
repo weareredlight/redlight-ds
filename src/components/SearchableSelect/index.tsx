@@ -1,11 +1,13 @@
 import {
   CheckIcon, ChevronDownIcon, ChevronUpIcon, PlusIcon,
 } from 'lucide-react'
-import React, { useImperativeHandle, useRef } from 'react'
+import React, {
+  createContext, useContext, useImperativeHandle, useRef,
+} from 'react'
 import Select, { components } from 'react-select'
 import CreatableSelect from 'react-select/creatable'
 
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type {
   ClassNamesConfig,
   DropdownIndicatorProps,
@@ -18,6 +20,7 @@ import type {
 
 import Pill from 'src/components/Pill'
 import Label from 'src/components/shared/Label'
+import SelectOption from 'src/components/shared/SelectOption'
 import Text from 'src/components/Text'
 import { ICON_SIZE } from 'src/constants'
 import Flex from 'src/elements/Flex'
@@ -36,6 +39,11 @@ type CommonProps = {
   placeholder?: string
   /** The label of a selected value. Defaults to the label of its option */
   getLabel?: (value: string) => string
+  /**
+   * Shown before the label of an option, in the list: an icon (`option => option.icon`, with
+   * `icon: <UserIcon />`) or a small avatar (`user => <Avatar size='small' width='20px' ... />`)
+   */
+  getPrefix?: (option: OptionType) => ReactNode
   onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void
   /**
    * Lets users add an item that isn't in the options: when the search matches no option, the list
@@ -110,13 +118,19 @@ const DescribedInput = (props: InputProps<OptionType, boolean>) => {
   return <components.Input {...props} aria-describedby={describedBy || undefined} />
 }
 
-// react-select marks the option that adds an item with __isNew__
+// getPrefix reaches the options through a context: an Option component made in the render
+// would be a new component each time, and react-select would mount the options again
+const PrefixContext = createContext<CommonProps['getPrefix']>(undefined)
+
+// react-select marks the option that adds an item with __isNew__: its prefix is a plus
 const CustomOption = (props: OptionProps<OptionType, boolean>) => {
+  const getPrefix = useContext(PrefixContext)
   const isNew = (props.data as OptionType & { __isNew__?: boolean }).__isNew__
   return (
     <components.Option {...props}>
-      {isNew && <PlusIcon size={ICON_SIZE} aria-hidden />}
-      {props.data.label}
+      <SelectOption prefix={isNew ? <PlusIcon /> : getPrefix?.(props.data)}>
+        {props.data.label}
+      </SelectOption>
       {props.isSelected && <CheckIcon size={ICON_SIZE} />}
     </components.Option>
   )
@@ -134,6 +148,7 @@ const SearchableSelect = React.forwardRef((
     options,
     placeholder = 'Search...',
     onBlur,
+    getPrefix,
     onCreateOption,
     createOptionLabel = defaultCreateOptionLabel,
     state = 'null',
@@ -207,13 +222,15 @@ const SearchableSelect = React.forwardRef((
     >
       {label && <Label id={name} label={label} />}
       <div className={cx(styles.wrapper, styles[`state${capitalize(state)}`])}>
-        {onCreateOption ? (
-          <CreatableSelect<OptionType, boolean>
-            {...selectProps}
-            onCreateOption={inputValue => onCreateOption(inputValue.trim())}
-            formatCreateLabel={inputValue => createOptionLabel(inputValue.trim())}
-          />
-        ) : <Select<OptionType, boolean> {...selectProps} />}
+        <PrefixContext.Provider value={getPrefix}>
+          {onCreateOption ? (
+            <CreatableSelect<OptionType, boolean>
+              {...selectProps}
+              onCreateOption={inputValue => onCreateOption(inputValue.trim())}
+              formatCreateLabel={inputValue => createOptionLabel(inputValue.trim())}
+            />
+          ) : <Select<OptionType, boolean> {...selectProps} />}
+        </PrefixContext.Provider>
         {showCount && (
           <Flex className={styles.optionsCount}>
             <Text variant='subHeadingSmall' style={countTextStyle}>

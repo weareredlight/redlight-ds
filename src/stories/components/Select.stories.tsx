@@ -1,7 +1,13 @@
 import { Meta, StoryObj } from '@storybook/react-vite'
+import {
+  BriefcaseIcon, CodeIcon, PaletteIcon, UserCheckIcon, UserIcon,
+} from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { fn } from 'storybook/test'
 
+import type { ReactNode } from 'react'
+
+import Avatar from 'src/components/Avatar'
 import Select, { SelectProps } from 'src/components/Select'
 import { figmaDesign } from 'src/stories/figma'
 
@@ -147,60 +153,89 @@ export const EmptyOption: Story = {
   },
 }
 
-export const Error: Story = {
+const optionIcons: Record<string, ReactNode> = {
+  option1: <UserIcon />,
+  option2: <UserCheckIcon />,
+  option3: <BriefcaseIcon />,
+  option4: <CodeIcon />,
+  option5: <PaletteIcon />,
+}
+
+export const WithIcons: Story = {
   args: {
-    id: 'select-error',
-    state: 'error',
-    errorMsg: 'Please select an option',
+    id: 'select-with-icons',
+    getPrefix: option => optionIcons[option.value],
   },
   parameters: {
     docs: {
       description: {
-        story: 'With `state="error"` the field turns red and shows the `errorMsg` below it.',
+        story: 'Use `getPrefix` to show something before the label of each option in the list, like an icon (14px, as in Figma). The field shows only the label of the selected option.',
+      },
+      source: {
+        code: `
+const myOptions = [
+  { value: 'user', label: 'User', icon: <UserIcon /> },
+  { value: 'admin', label: 'Admin', icon: <UserCheckIcon /> },
+]
+
+<Select
+  id='role'
+  placeholder='Choose a role'
+  options={myOptions}
+  value={role}
+  onChange={e => setRole(e.target.value)}
+  getLabel={option => option.label}
+  getValue={option => option.value}
+  getPrefix={option => option.icon}
+/>
+`,
       },
     },
   },
 }
 
-export const Dirty: Story = {
-  args: {
-    id: 'select-dirty',
-    value: 'option2',
-    state: 'dirty',
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'The "dirty" state outlines the field in the accent color, for example to mark a value the user has changed.',
-      },
-    },
-  },
-}
+const users = [
+  { value: 'ana', label: 'Ana Silva', photo: 'https://picsum.photos/id/64/80/80' },
+  { value: 'joao', label: 'João Costa', photo: 'https://picsum.photos/id/91/80/80' },
+  { value: 'rita', label: 'Rita Matos' },
+  { value: 'tiago', label: 'Tiago Ferreira' },
+]
 
-export const Disabled: Story = {
+export const WithAvatars: Story = {
   args: {
-    id: 'select-disabled',
-    value: 'option2',
-    state: 'disabled',
+    id: 'select-with-avatars',
+    label: 'Assignee',
+    description: undefined,
+    placeholder: 'Choose a person',
+    options: users,
+    getPrefix: option => (
+      <Avatar
+        size='small'
+        width='20px'
+        name={option.label}
+        url={users.find(user => user.value === option.value)?.photo}
+      />
+    ),
   },
   parameters: {
     docs: {
       description: {
-        story: 'With `state="disabled"` the select cannot be opened.',
+        story: 'The prefix can also be a small `Avatar`, for a list of people: `width=\'20px\'` fits it in the option. Without a photo, it shows the initials.',
       },
-    },
-  },
-}
-
-export const FullWidth: Story = {
-  args: {
-    id: 'select-full-width',
-    fullWidth: true,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'The select can occupy the full width of the parent container.',
+      source: {
+        code: `
+<Select
+  id='assignee'
+  label='Assignee'
+  placeholder='Choose a person'
+  options={users}
+  value={assignee}
+  onChange={e => setAssignee(e.target.value)}
+  getLabel={user => user.name}
+  getValue={user => user.id}
+  getPrefix={user => <Avatar size='small' width='20px' name={user.name} url={user.photo} />}
+/>
+`,
       },
     },
   },

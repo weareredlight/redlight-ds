@@ -271,3 +271,36 @@ describe('SearchableSelect with onCreateOption', () => {
     expect(screen.getByText('No options')).toBeInTheDocument()
   })
 })
+
+describe('SearchableSelect with getPrefix', () => {
+  it('shows the prefix of each option in the list, and screen readers read only the label', async () => {
+    const user = userEvent.setup()
+    const people = [{ value: 'ana', label: 'Ana' }, { value: 'rui', label: 'Rui' }]
+    const photos: Record<string, string> = { ana: 'ana.jpg', rui: 'rui.jpg' }
+    render(
+      <SearchableSelect
+        name='person'
+        label='Person'
+        value={null}
+        onChange={jest.fn()}
+        options={people}
+        getPrefix={option => <img alt='' src={photos[option.value]} />}
+      />,
+    )
+
+    await user.click(screen.getByRole('combobox'))
+
+    const ana = screen.getByRole('option', { name: 'Ana' })
+    expect(ana.querySelector('img')).toHaveAttribute('src', 'ana.jpg')
+    expect(screen.getByRole('option', { name: 'Rui' }).querySelector('img')).toHaveAttribute('src', 'rui.jpg')
+  })
+
+  it('shows a plus before the option that adds an item', async () => {
+    const user = userEvent.setup()
+    renderSingleSelect({ onCreateOption: jest.fn() })
+
+    await user.type(screen.getByRole('combobox'), 'Mango')
+
+    expect(screen.getByRole('option', { name: 'Add "Mango"' }).querySelector('svg')).toBeInTheDocument()
+  })
+})

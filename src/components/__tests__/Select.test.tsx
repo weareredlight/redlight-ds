@@ -57,4 +57,28 @@ describe('Select', () => {
     expect(field).toBeInvalid()
     expect(field).toHaveAccessibleDescription('Required')
   })
+
+  it('shows the prefix of each option in the list, but only the label in the field', async () => {
+    const user = userEvent.setup()
+    render(
+      <Select
+        id='country'
+        label='Country'
+        placeholder='Choose a country'
+        value='pt'
+        options={countries}
+        getLabel={c => c.name}
+        getValue={c => c.code}
+        getPrefix={() => <svg data-testid='flag' />}
+        onChange={jest.fn()}
+      />,
+    )
+
+    expect(screen.queryByTestId('flag')).not.toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: 'Country' })).toHaveTextContent('Portugal')
+
+    await user.click(screen.getByRole('combobox', { name: 'Country' }))
+    await screen.findByRole('option', { name: 'Spain' })
+    expect(screen.getAllByTestId('flag')).toHaveLength(countries.length)
+  })
 })

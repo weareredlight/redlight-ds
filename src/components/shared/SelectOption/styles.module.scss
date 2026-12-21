@@ -1,0 +1,25 @@
+// =============================================================================
+// SELECT OPTION
+// -----------------------------------------------------------------------------
+// The content of an option in Select and SearchableSelect: .selectOption > .prefix + label.
+// The option itself (its height, padding, colors and check) stays in each select.
+// =============================================================================
+
+.selectOption {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxsm);
+  min-width: 0;
+}
+
+.prefix {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  // An icon, 14px as in Figma; an avatar keeps its own size
+  > svg {
+    width: 14px;
+    height: 14px;
+  }
+}

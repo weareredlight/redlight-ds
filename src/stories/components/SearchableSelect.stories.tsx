@@ -2,6 +2,7 @@ import { Meta, StoryObj } from '@storybook/react-vite'
 import React, { useEffect, useState } from 'react'
 import { fn } from 'storybook/test'
 
+import Avatar from 'src/components/Avatar'
 import SearchableSelect, { SearchableSelectProps } from 'src/components/SearchableSelect'
 import { figmaDesign } from 'src/stories/figma'
 
@@ -241,6 +242,50 @@ export const WithPills: Story = {
   options={myOptions}
   value={options}
   onChange={setOptions}
+/>
+`
+      }
+    },
+  },
+}
+
+const people = [
+  { value: 'ana', label: 'Ana Silva' },
+  { value: 'joao', label: 'João Costa' },
+  { value: 'rita', label: 'Rita Matos' },
+  { value: 'tiago', label: 'Tiago Ferreira' },
+]
+const photos: Record<string, string> = {
+  ana: 'https://picsum.photos/id/64/80/80',
+  joao: 'https://picsum.photos/id/91/80/80',
+}
+
+export const WithAvatars: Story = {
+  args: {
+    label: 'Assignee',
+    placeholder: 'Search a person...',
+    options: people,
+    getPrefix: option => (
+      <Avatar size='small' width='20px' name={option.label} url={photos[option.value]} />
+    ),
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Like in `Select`, `getPrefix` shows something before the label of each option: a small `Avatar` (`width=\'20px\'` fits it in the option) or an icon. It works with `isMulti` too.'
+      },
+      source: {
+        code: `
+<SearchableSelect
+  name='assignee'
+  label='Assignee'
+  placeholder='Search a person...'
+  options={people}
+  value={assignee}
+  onChange={setAssignee}
+  getPrefix={option => (
+    <Avatar size='small' width='20px' name={option.label} url={photos[option.value]} />
+  )}
 />
 `
       }
