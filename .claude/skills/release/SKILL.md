@@ -5,9 +5,9 @@ description: Change, release and publish the redlight-ds design system. Use for 
 
 # Release flow
 
-The flow is drawn in `docs/release-flow.svg`. The user steps in three times: the request, the review
-and merge of the PR, and "publish". Everything else is Claude's, up to a reminder to publish the
-Figma library.
+The flow is drawn in `docs/release-flow.svg`. The user steps in four times: the request, trying the
+change before anything is committed, the review and merge of the PR, and "publish". Everything else
+is Claude's, up to a reminder to publish the Figma library.
 
 - Figma file: https://www.figma.com/design/DnBNWstPfeVtmJNqI29ORj/Design-System (key `DnBNWstPfeVtmJNqI29ORj`).
   Components are on the "Atoms", "Molecules" and "Organisms" pages; variables in the "Colors"
@@ -27,8 +27,18 @@ Figma library.
    - changes that break compatibility: `0.X.0`, a major release (shown under "Major Releases").
 3. **Make the change**, with tests and stories. Check it in Storybook against Figma (sizes, spacing,
    colors), not only in the tests. If a token changed, run `yarn tokens`.
-4. **Commit** in small commits prefixed with the branch: `release/v0.3.3: Add a small size to Button`.
-   Don't commit changes in the working tree that aren't part of the request without asking.
+4. **Let the user try it before anything is committed.** Start Storybook (the `storybook`
+   configuration in `.claude/launch.json`, port 6006) and send:
+   - links to the stories or docs pages that show the change, e.g.
+     `http://localhost:6006/?path=/story/components-general-button--all-variants`;
+   - short steps to test it: what to click or change in Controls, what to look for, and what to
+     compare with Figma (with a link to the component in Figma).
+
+   Then stop. Don't commit, push or open a PR until the user says to go ahead. If they ask for
+   changes, make them and send the links and steps again.
+5. **Commit**, once the user has said to go ahead, in small commits prefixed with the branch:
+   `release/v0.3.3: Add a small size to Button`. Don't commit changes in the working tree that
+   aren't part of the request without asking.
 
 ## 2. Prepare the release (same branch, same PR)
 

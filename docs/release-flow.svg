@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="610" viewBox="0 0 680 610" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="694" viewBox="0 0 680 694" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
   <title>redlight-ds: change and release flow with Claude</title>
-  <desc>Before merge: request, compare code and Figma, release branch with the fix, prepare the release, CI, review and merge. After merge, one request publishes: Claude creates the GitHub Release, GitHub Actions publishes to npm, Storybook and Slack, Claude waits for it to pass, updates Figma through MCP, sends a summary and a reminder to publish the Figma library.</desc>
+  <desc>Before merge: request, compare code and Figma, make the change, you try it in Storybook before anything is committed, then Claude prepares the release, commits, pushes and opens the PR, CI runs, you review and merge. After merge, one request publishes: Claude creates the GitHub Release, GitHub Actions publishes to npm, Storybook and Slack, Claude waits for it to pass, updates Figma through MCP, sends a summary and a reminder to publish the Figma library.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M1 1 L9 5 L1 9" fill="none" stroke="#5E5E5E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -19,9 +19,9 @@
       .ci .title { fill: #085041; } .ci .sub { fill: #0F6E56; }
     </style>
   </defs>
-  <rect width="680" height="610" fill="#FFFFFF"/>
+  <rect width="680" height="694" fill="#FFFFFF"/>
 
-  <text class="head" x="180" y="40" text-anchor="middle" dominant-baseline="central">In the PR (before merge)</text>
+  <text class="head" x="180" y="40" text-anchor="middle" dominant-baseline="central">Change (before merge)</text>
   <text class="head" x="500" y="40" text-anchor="middle" dominant-baseline="central">One request: “publish”</text>
 
   <g class="you"><rect x="40" y="64" width="280" height="56" rx="8" stroke-width="0.5"/>
@@ -33,22 +33,26 @@
     <text class="sub" x="180" y="186" text-anchor="middle" dominant-baseline="central">Ask which one is right</text></g>
   <line class="arr" x1="180" y1="204" x2="180" y2="230" marker-end="url(#arrow)"/>
   <g class="claude"><rect x="40" y="232" width="280" height="56" rx="8" stroke-width="0.5"/>
-    <text class="title" x="180" y="250" text-anchor="middle" dominant-baseline="central">Branch release/v0.3.3</text>
-    <text class="sub" x="180" y="270" text-anchor="middle" dominant-baseline="central">Fix, tests, visual check</text></g>
+    <text class="title" x="180" y="250" text-anchor="middle" dominant-baseline="central">Make the change</text>
+    <text class="sub" x="180" y="270" text-anchor="middle" dominant-baseline="central">Branch release/vx.y.z, tests, visual check</text></g>
   <line class="arr" x1="180" y1="288" x2="180" y2="314" marker-end="url(#arrow)"/>
-  <g class="claude"><rect x="40" y="316" width="280" height="56" rx="8" stroke-width="0.5"/>
-    <text class="title" x="180" y="334" text-anchor="middle" dominant-baseline="central">Prepare the release</text>
-    <text class="sub" x="180" y="354" text-anchor="middle" dominant-baseline="central">Bump, notes, docs page</text></g>
+  <g class="you"><rect x="40" y="316" width="280" height="56" rx="8" stroke-width="0.5"/>
+    <text class="title" x="180" y="334" text-anchor="middle" dominant-baseline="central">You: try it, then “go ahead”</text>
+    <text class="sub" x="180" y="354" text-anchor="middle" dominant-baseline="central">Storybook links and steps, no commit yet</text></g>
   <line class="arr" x1="180" y1="372" x2="180" y2="398" marker-end="url(#arrow)"/>
-  <g class="ci"><rect x="40" y="400" width="280" height="56" rx="8" stroke-width="0.5"/>
-    <text class="title" x="180" y="418" text-anchor="middle" dominant-baseline="central">CI on the PR</text>
-    <text class="sub" x="180" y="438" text-anchor="middle" dominant-baseline="central">validate, test, docs</text></g>
+  <g class="claude"><rect x="40" y="400" width="280" height="56" rx="8" stroke-width="0.5"/>
+    <text class="title" x="180" y="418" text-anchor="middle" dominant-baseline="central">Prepare the release, open the PR</text>
+    <text class="sub" x="180" y="438" text-anchor="middle" dominant-baseline="central">Bump, notes, docs page, commit, push</text></g>
   <line class="arr" x1="180" y1="456" x2="180" y2="482" marker-end="url(#arrow)"/>
-  <g class="you"><rect x="40" y="484" width="280" height="56" rx="8" stroke-width="0.5"/>
-    <text class="title" x="180" y="502" text-anchor="middle" dominant-baseline="central">You: review, merge, “publish”</text>
-    <text class="sub" x="180" y="522" text-anchor="middle" dominant-baseline="central">Your two OKs</text></g>
+  <g class="ci"><rect x="40" y="484" width="280" height="56" rx="8" stroke-width="0.5"/>
+    <text class="title" x="180" y="502" text-anchor="middle" dominant-baseline="central">CI on the PR</text>
+    <text class="sub" x="180" y="522" text-anchor="middle" dominant-baseline="central">validate, test, docs</text></g>
+  <line class="arr" x1="180" y1="540" x2="180" y2="566" marker-end="url(#arrow)"/>
+  <g class="you"><rect x="40" y="568" width="280" height="56" rx="8" stroke-width="0.5"/>
+    <text class="title" x="180" y="586" text-anchor="middle" dominant-baseline="central">You: review, merge, “publish”</text>
+    <text class="sub" x="180" y="606" text-anchor="middle" dominant-baseline="central">On GitHub, then to Claude</text></g>
 
-  <path class="arr" d="M320 512 L340 512 L340 92 L358 92" marker-end="url(#arrow)"/>
+  <path class="arr" d="M320 596 L340 596 L340 92 L358 92" marker-end="url(#arrow)"/>
 
   <g class="claude"><rect x="360" y="64" width="280" height="56" rx="8" stroke-width="0.5"/>
     <text class="title" x="500" y="82" text-anchor="middle" dominant-baseline="central">Create the GitHub Release</text>
@@ -56,7 +60,7 @@
   <line class="arr" x1="500" y1="120" x2="500" y2="146" marker-end="url(#arrow)"/>
   <g class="ci"><rect x="360" y="148" width="280" height="56" rx="8" stroke-width="0.5"/>
     <text class="title" x="500" y="166" text-anchor="middle" dominant-baseline="central">npm, Storybook, Slack</text>
-    <text class="sub" x="500" y="186" text-anchor="middle" dominant-baseline="central">publish.yml, already exists</text></g>
+    <text class="sub" x="500" y="186" text-anchor="middle" dominant-baseline="central">Run by publish.yml</text></g>
   <line class="arr" x1="500" y1="204" x2="500" y2="230" marker-end="url(#arrow)"/>
   <g class="claude"><rect x="360" y="232" width="280" height="56" rx="8" stroke-width="0.5"/>
     <text class="title" x="500" y="250" text-anchor="middle" dominant-baseline="central">Wait for publish.yml</text>
@@ -74,10 +78,10 @@
     <text class="title" x="500" y="502" text-anchor="middle" dominant-baseline="central">Reminder: publish the library</text>
     <text class="sub" x="500" y="522" text-anchor="middle" dominant-baseline="central">Direct link to the Figma file</text></g>
 
-  <g class="you"><rect x="130" y="570" width="14" height="14" rx="3" stroke-width="0.5"/></g>
-  <text class="legend" x="152" y="577" dominant-baseline="central">You</text>
-  <g class="claude"><rect x="220" y="570" width="14" height="14" rx="3" stroke-width="0.5"/></g>
-  <text class="legend" x="242" y="577" dominant-baseline="central">Claude</text>
-  <g class="ci"><rect x="330" y="570" width="14" height="14" rx="3" stroke-width="0.5"/></g>
-  <text class="legend" x="352" y="577" dominant-baseline="central">GitHub Actions (already exists)</text>
+  <g class="you"><rect x="130" y="654" width="14" height="14" rx="3" stroke-width="0.5"/></g>
+  <text class="legend" x="152" y="661" dominant-baseline="central">You</text>
+  <g class="claude"><rect x="220" y="654" width="14" height="14" rx="3" stroke-width="0.5"/></g>
+  <text class="legend" x="242" y="661" dominant-baseline="central">Claude</text>
+  <g class="ci"><rect x="330" y="654" width="14" height="14" rx="3" stroke-width="0.5"/></g>
+  <text class="legend" x="352" y="661" dominant-baseline="central">GitHub Actions</text>
 </svg>
