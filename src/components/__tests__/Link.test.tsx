@@ -38,4 +38,17 @@ describe('Link', () => {
     expect(ref.current).toBe(screen.getByRole('link', { name: 'Docs' }))
     expect(ref.current).toHaveAttribute('download')
   })
+
+  it('when disabled, has no address, is announced as disabled and ignores clicks', () => {
+    const onClick = jest.fn()
+    render(<Link href='https://example.com' disabled onClick={onClick}>Docs</Link>)
+
+    const link = screen.getByRole('link', { name: 'Docs' })
+    expect(link).not.toHaveAttribute('href')
+    expect(link).toHaveAttribute('aria-disabled', 'true')
+    expect(link).toHaveClass('disabled')
+
+    link.click()
+    expect(onClick).not.toHaveBeenCalled()
+  })
 })

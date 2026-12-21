@@ -13,6 +13,8 @@ type LinkOwnProps = {
   size?: 'regular' | 'small',
   danger?: boolean,
   darkBackground?: boolean,
+  /** Shows the link greyed out: it has no address, so it can't be followed or focused */
+  disabled?: boolean,
   className?: string
   style?: CSSProperties
 }
@@ -27,13 +29,13 @@ const Link = React.forwardRef(({
   size = 'regular',
   danger = false,
   darkBackground = false,
+  disabled = false,
   className,
   style,
   ...props
 }: LinkProps, ref: React.Ref<HTMLAnchorElement>) => (
   <a
     ref={ref}
-    href={href}
     target={openInNewTab ? '_blank' : undefined}
     rel='noreferrer'
     className={cx(
@@ -41,10 +43,13 @@ const Link = React.forwardRef(({
       styles[size],
       danger && styles.danger,
       darkBackground && styles.darkBackground,
+      disabled && styles.disabled,
       className,
     )}
     style={style}
     {...props}
+    // Without href an <a> isn't a link: role and aria-disabled keep it announced as a disabled one
+    {...(disabled ? { role: 'link', 'aria-disabled': true, onClick: undefined } : { href })}
   >
     {children}
   </a>
