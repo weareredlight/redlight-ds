@@ -77,6 +77,17 @@
   // SIZE
   // ===========================================================================
 
+  :where(&).small {
+    @include typography.microCopy;
+    padding: var(--space-xxxsm) var(--space-xxsm);
+    gap: var(--space-xxxsm);
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
   :where(&).normal {
     @include typography.heading7;
     padding: var(--space-xxsm) var(--space-lg);
@@ -245,6 +256,23 @@
   // COMBINATIONS
   // `&:where(...)` keeps these at single-class specificity too.
   // ===========================================================================
+
+  // --- small + icon ----------------------------------------------------------
+  :where(&).small {
+    &:where(.iconLeft) {
+      padding-left: var(--space-xxxsm);
+    }
+
+    &:where(.iconRight) {
+      padding-right: var(--space-xxxsm);
+    }
+
+    &:where(.iconOnly) {
+      padding: var(--space-xxxsm);
+      width: 26px;
+      height: 26px;
+    }
+  }
 
   // --- large + icon ----------------------------------------------------------
   :where(&).large {

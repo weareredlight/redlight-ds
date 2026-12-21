@@ -40,7 +40,7 @@ const meta = {
     },
     size: {
       control: 'radio',
-      options: ['normal', 'large']
+      options: ['small', 'normal', 'large']
     },
     onClick: {
       control: false,
@@ -221,6 +221,15 @@ export const AllVariants: Story = {
   },
   render: () => (
     <Flex direction='column' align='start' gap='lg' wrap>
+      <Flex gap='xxsm' justify='start'>
+        <Button variant='primary' size='small'>Button</Button>
+        <Button variant='secondary' size='small'>Button</Button>
+        <Button variant='tertiary' size='small'>Button</Button>
+        <Button variant='neutral' size='small'>Button</Button>
+        <Button variant='danger' size='small'>Button</Button>
+        <Button variant='success' size='small'>Button</Button>
+        <Button variant='textOnly' size='small'>Button</Button>
+      </Flex>
       <Flex gap='xxsm' justify='start'>
         <Button variant='primary'>Button</Button>
         <Button variant='secondary'>Button</Button>
