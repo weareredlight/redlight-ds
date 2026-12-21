@@ -10,7 +10,8 @@
 //   stays the same.
 // - Creates the new release page (src/stories/docs/Releases/v<x-y-z>/index.mdx) and adds the
 //   release at the top of releases.ts.
-// - Creates the release notes, release-notes/v<x.y.z>.md, which the GitHub release is made from.
+// - Creates the release notes, release-notes/v<x.y.z>.md, which the PR description and the GitHub
+//   release are made from. The folder is in .gitignore: the notes aren't committed.
 //
 // The new page, the release notes and the release's title in releases.ts are drafts with TODOs:
 // write them before opening the PR.

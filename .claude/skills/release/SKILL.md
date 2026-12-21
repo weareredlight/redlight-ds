@@ -51,10 +51,13 @@ is Claude's, up to a reminder to publish the Figma library.
 3. **Write the release notes** in `release-notes/vx.y.z.md`, in the style of the previous GitHub
    releases (`gh release view 0.3.2`): a summary, the bold Storybook link, the install command,
    then "⚠️ Before you upgrade" (if needed), a section per change, "Fixed", "Docs", "Under the hood".
+   The folder is in `.gitignore`: the notes are never committed. They go in the PR description,
+   then in the GitHub release.
 4. **Check everything**: `yarn release:prepare --check` (no TODO left), `yarn validate`, `yarn test`,
    `yarn build-storybook && yarn test:docs`. Open the new page in Storybook and look at it.
-5. **Commit** ("Bump version to x.y.z", "Add the x.y.z release page and notes"), **push** the branch
-   and **open the PR** against `main` with the release notes as its description. Watch CI. Stop
+5. **Commit** ("Bump version to x.y.z", "Add the x.y.z release page"), **push** the branch and
+   **open the PR** against `main`, titled `vx.y.z`, with the release notes as its description (or,
+   if a PR is already open, update its title and description and mark it ready). Watch CI. Stop
    there: the user reviews and merges.
 
 ## 3. Publish (only when the user says so, after the merge)
@@ -64,6 +67,8 @@ Publishing puts the package on npm for everyone: never do it without the user's 
 1. Check the PR is merged and `main` has the new version: `git fetch && git show origin/main:package.json`.
 2. Create the GitHub release from the notes:
    `gh release create x.y.z --target main --title vx.y.z --notes-file release-notes/vx.y.z.md`.
+   If the local file is missing or out of date, take the notes from the merged PR's description
+   (`gh pr view <n> --json body --jq .body`), without the Claude Code line at its end.
    This runs `.github/workflows/publish.yml`: tests again, npm publish, Storybook deploy, Slack.
 3. Wait for that run (`gh run list --workflow publish.yml --limit 1`, then
    `gh run watch <id> --exit-status`, in the background). **If it fails, stop**: don't touch Figma,

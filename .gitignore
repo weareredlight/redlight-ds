@@ -27,3 +27,6 @@ storybook-static
 
 # Claude Code: personal settings stay local
 .claude/settings.local.json
+
+# Release notes: drafted locally by `yarn release:prepare`, published as the GitHub release
+/release-notes
