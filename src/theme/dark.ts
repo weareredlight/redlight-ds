@@ -4,7 +4,7 @@
 // surface and `black` the text.
 import { scalesToCss } from './tokens'
 
-const darkColors = {
+export const darkColors = {
   black: '#F4F4F6', // brightest text
   white: '#18181F', // card / input surface
   // primary colors
@@ -47,7 +47,7 @@ const darkColors = {
   danger600: '#E69898', // 45% toward white
 }
 
-const darkShadows = {
+export const darkShadows = {
   mainShadow: '0px 16px 40px -8px rgba(0, 0, 0, 0.6)',
   cardShadow: '0px 2px 8px rgba(0, 0, 0, 0.4)',
 }
