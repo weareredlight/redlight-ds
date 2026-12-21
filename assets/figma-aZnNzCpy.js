@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DkW27tQK.js";var t,n;function r(){return(r=e((()=>{t=`https://www.figma.com/design/DnBNWstPfeVtmJNqI29ORj/Design-System`,n=(e,n)=>({type:`figma`,url:`${t}?node-id=${e.replace(`:`,`-`)}`,...n&&{name:n}})})))()}export{r as n,n as t};
