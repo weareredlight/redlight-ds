@@ -203,7 +203,7 @@ with server-side rendering.
     </td>
     <td align="center" valign="top">
       <a href="https://github.com/samuthekid">
-        <img src="https://media.licdn.com/dms/image/v2/D4D03AQHWFbsB5B95Cg/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1709159831611?e=1796860800&v=beta&t=AagvVZX5MpNgfOHRRRV_w6L63lx0iyU4-aLseHq6Was" width="100px;" height="100px;" alt="Samuel Nunes"/>
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQHWFbsB5B95Cg/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1709159831611?e=1799280000&v=beta&t=x6JktZA_YfLKrTBUzZWqnP0eqAqh1COKbbxqPuob2WM" width="100px;" height="100px;" alt="Samuel Nunes"/>
         <br />
         <sub><b>Samuel Nunes</b></sub>
       </a>
