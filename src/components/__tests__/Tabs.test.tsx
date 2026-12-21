@@ -67,4 +67,25 @@ describe('Tabs', () => {
 
     expect(screen.getByRole('tabpanel', { name: 'Only' })).toHaveTextContent('Only content')
   })
+
+  it('shows a disabled tab that cannot be opened, also with the arrow keys', async () => {
+    const user = userEvent.setup()
+    render(
+      <Tabs tabs={[{ label: 'Profile' }, { label: 'Billing', disabled: true }, { label: 'Security' }]}>
+        <p>Profile settings</p>
+        <p>Billing settings</p>
+        <p>Security settings</p>
+      </Tabs>,
+    )
+
+    const billing = screen.getByRole('tab', { name: 'Billing' })
+    expect(billing).toBeDisabled()
+
+    await user.click(billing)
+    expect(billing).toHaveAttribute('aria-selected', 'false')
+
+    await user.click(screen.getByRole('tab', { name: 'Profile' }))
+    await user.keyboard('{ArrowRight}')
+    expect(screen.getByRole('tab', { name: 'Security' })).toHaveFocus()
+  })
 })

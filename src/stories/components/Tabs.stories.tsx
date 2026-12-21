@@ -87,6 +87,27 @@ export const ManyTabs: Story = {
   },
 }
 
+export const DisabledTab: Story = {
+  args: {
+    tabs: [{ label: 'Overview' }, { label: 'Members' }, { label: 'Billing', disabled: true }],
+    children: ['Overview', 'Members', 'Billing'].map(tabContent),
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'A tab with `disabled: true` shows but can\'t be opened, with the mouse or the arrow keys.',
+      },
+      source: {
+        code: `
+<Tabs tabs={[{ label: 'Overview' }, { label: 'Members' }, { label: 'Billing', disabled: true }]}>
+  ...
+</Tabs>
+`,
+      },
+    },
+  },
+}
+
 export const AlignLeft: Story = {
   args: {
     align: 'left',

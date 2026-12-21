@@ -9,7 +9,8 @@ import { capitalize, cx } from 'src/utils'
 import styles from './styles.module.scss'
 
 export type TabsProps = {
-  tabs: { label: string | React.ReactNode }[],
+  /** A disabled tab shows but can't be opened */
+  tabs: { label: string | React.ReactNode, disabled?: boolean }[],
   children: React.ReactNode | React.ReactNode[],
   align?: 'left' | 'right' | 'null'
   className?: string
@@ -30,7 +31,12 @@ const Tabs = ({
   >
     <RadixTabs.List className={styles.list}>
       {tabs.map((tab, index) => (
-        <RadixTabs.Trigger key={`tab${index}`} value={`tab${index}`} className={styles.trigger}>
+        <RadixTabs.Trigger
+          key={`tab${index}`}
+          value={`tab${index}`}
+          disabled={tab.disabled}
+          className={styles.trigger}
+        >
           {tab.label}
         </RadixTabs.Trigger>
       ))}
