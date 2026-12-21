@@ -16,11 +16,11 @@ import GroupButtons from 'src/components/GroupButtons'
 import Input from 'src/components/Input'
 import Link from 'src/components/Link'
 import Modal from 'src/components/Modal'
-import MultiSelect from 'src/components/MultiSelect'
 import Pagination from 'src/components/Pagination'
 import Pill from 'src/components/Pill'
 import PopOver from 'src/components/PopOver'
 import Radio from 'src/components/Radio'
+import SearchableSelect from 'src/components/SearchableSelect'
 import Select from 'src/components/Select'
 import Label from 'src/components/shared/Label'
 import Table, { defaultColumnOptions } from 'src/components/Table'
@@ -146,10 +146,31 @@ describe('accessibility (axe)', () => {
     await expectNoViolations()
   })
 
-  it('MultiSelect, closed with an error and open', async () => {
+  it('SearchableSelect, closed with an error and open', async () => {
     const user = userEvent.setup()
     render(
-      <MultiSelect
+      <SearchableSelect
+        name='fruit'
+        label='Fruit'
+        value='apple'
+        options={fruits}
+        state='error'
+        errorMsg='Pick another one'
+        onChange={jest.fn()}
+      />,
+    )
+    await expectNoViolations()
+
+    await user.click(screen.getByRole('combobox'))
+    await screen.findAllByRole('option')
+    await expectNoViolations()
+  })
+
+  it('SearchableSelect with isMulti, closed with an error and open', async () => {
+    const user = userEvent.setup()
+    render(
+      <SearchableSelect
+        isMulti
         name='fruits'
         label='Fruits'
         value={['apple']}

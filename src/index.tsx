@@ -17,6 +17,7 @@ import type { PaginationProps } from 'src/components/Pagination'
 import type { PillProps } from 'src/components/Pill'
 import type { PopOverProps } from 'src/components/PopOver'
 import type { RadioProps } from 'src/components/Radio'
+import type { SearchableSelectProps } from 'src/components/SearchableSelect'
 import type { SelectProps } from 'src/components/Select'
 import type { LabelProps } from 'src/components/shared/Label'
 import type {
@@ -51,6 +52,7 @@ import Pagination from 'src/components/Pagination'
 import Pill from 'src/components/Pill'
 import PopOver from 'src/components/PopOver'
 import Radio from 'src/components/Radio'
+import SearchableSelect from 'src/components/SearchableSelect'
 import Select from 'src/components/Select'
 import Label from 'src/components/shared/Label'
 import Table, {
@@ -124,6 +126,7 @@ export type {
   PillProps,
   PopOverProps,
   RadioProps,
+  SearchableSelectProps,
   SelectProps,
   LabelProps,
   TableProps,
@@ -171,6 +174,7 @@ export {
   Pill,
   PopOver,
   Radio,
+  SearchableSelect,
   Select,
   // Table imports
   Table,

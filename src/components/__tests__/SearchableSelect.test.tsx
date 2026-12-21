@@ -4,9 +4,10 @@ import {
 import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 
-import type { MultiSelectProps } from 'src/components/MultiSelect'
+import type { SearchableSelectProps } from 'src/components/SearchableSelect'
 
 import MultiSelect from 'src/components/MultiSelect'
+import SearchableSelect from 'src/components/SearchableSelect'
 
 const fruits = [
   { value: 'apple', label: 'Apple' },
@@ -16,8 +17,12 @@ const fruits = [
 
 const getLabel = (value: string) => fruits.find(fruit => fruit.value === value)?.label ?? value
 
-const renderMultiSelect = (props: Partial<MultiSelectProps> = {}) => render(
-  <MultiSelect
+type MultiProps = Extract<SearchableSelectProps, { isMulti: true }>
+type SingleProps = Exclude<SearchableSelectProps, MultiProps>
+
+const renderMultiSelect = (props: Partial<MultiProps> = {}) => render(
+  <SearchableSelect
+    isMulti
     name='fruits'
     label='Fruits'
     value={[]}
@@ -28,7 +33,55 @@ const renderMultiSelect = (props: Partial<MultiSelectProps> = {}) => render(
   />,
 )
 
-describe('MultiSelect', () => {
+const renderSingleSelect = (props: Partial<SingleProps> = {}) => render(
+  <SearchableSelect
+    name='fruit'
+    label='Fruit'
+    value={null}
+    onChange={jest.fn()}
+    options={fruits}
+    {...props}
+  />,
+)
+
+describe('SearchableSelect', () => {
+  it('filters the options by what is typed', async () => {
+    const user = userEvent.setup()
+    renderSingleSelect()
+
+    await user.type(screen.getByRole('combobox'), 'an')
+
+    expect(screen.getByRole('option', { name: 'Banana' })).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Apple' })).not.toBeInTheDocument()
+  })
+
+  it('shows "Search..." while nothing is selected', () => {
+    renderSingleSelect()
+
+    expect(screen.getByText('Search...')).toBeInTheDocument()
+  })
+
+  it('picks one option, calls onChange with its value and closes the menu', async () => {
+    const user = userEvent.setup()
+    const onChange = jest.fn()
+    renderSingleSelect({ onChange })
+
+    await user.click(screen.getByRole('combobox'))
+    await user.click(await screen.findByRole('option', { name: 'Cherry' }))
+
+    expect(onChange).toHaveBeenCalledWith('cherry')
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+  })
+
+  it('shows the label of the selected value in the field, from the options by default', () => {
+    renderSingleSelect({ value: 'banana' })
+
+    expect(screen.getByText('Banana')).toBeInTheDocument()
+    expect(screen.queryByText('Search...')).not.toBeInTheDocument()
+  })
+})
+
+describe('SearchableSelect with isMulti', () => {
   it('shows its label and lists the options when opened', async () => {
     const user = userEvent.setup()
     renderMultiSelect()
@@ -90,7 +143,8 @@ describe('MultiSelect', () => {
   it('forwards the ref to the input, so the field can be focused', () => {
     const ref = createRef<HTMLInputElement>()
     render(
-      <MultiSelect
+      <SearchableSelect
+        isMulti
         ref={ref}
         name='fruits'
         label='Fruits'
@@ -144,5 +198,76 @@ describe('MultiSelect', () => {
     options.forEach(option => expect(option).toHaveClass('option'))
     // The option reached with the arrow keys is highlighted
     expect(options.filter(option => option.classList.contains('isFocused'))).toHaveLength(1)
+  })
+})
+
+describe('MultiSelect (deprecated)', () => {
+  it('is a SearchableSelect with isMulti and keeps its "Select..." placeholder', async () => {
+    const user = userEvent.setup()
+    const onChange = jest.fn()
+    render(
+      <MultiSelect
+        name='fruits'
+        label='Fruits'
+        value={['apple']}
+        onChange={onChange}
+        options={fruits}
+        getLabel={getLabel}
+        placeholder={undefined}
+      />,
+    )
+
+    expect(screen.getByText('Select...')).toBeInTheDocument()
+    expect(screen.getByText('1')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('combobox'))
+    await user.click(await screen.findByRole('option', { name: 'Banana' }))
+
+    expect(onChange).toHaveBeenCalledWith(['apple', 'banana'])
+  })
+})
+
+describe('SearchableSelect with onCreateOption', () => {
+  it('offers to add what was typed when no option matches, and calls onCreateOption with it', async () => {
+    const user = userEvent.setup()
+    const onCreateOption = jest.fn()
+    renderSingleSelect({ onCreateOption })
+
+    // A space in an empty field picks the focused option (react-select), so it only trails here
+    await user.type(screen.getByRole('combobox'), 'Mango ')
+    await user.click(screen.getByRole('option', { name: 'Add "Mango"' }))
+
+    expect(onCreateOption).toHaveBeenCalledWith('Mango')
+  })
+
+  it('does not offer to add an option that already exists', async () => {
+    const user = userEvent.setup()
+    renderSingleSelect({ onCreateOption: jest.fn() })
+
+    await user.type(screen.getByRole('combobox'), 'apple')
+
+    expect(screen.getByRole('option', { name: 'Apple' })).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: /^Add/ })).not.toBeInTheDocument()
+  })
+
+  it('takes another text for the option that adds an item, also with isMulti', async () => {
+    const user = userEvent.setup()
+    const onCreateOption = jest.fn()
+    renderMultiSelect({ onCreateOption, createOptionLabel: input => `Adicionar "${input}"` })
+
+    await user.type(screen.getByRole('combobox'), 'Kiwi')
+    await user.click(screen.getByRole('option', { name: 'Adicionar "Kiwi"' }))
+
+    expect(onCreateOption).toHaveBeenCalledWith('Kiwi')
+  })
+
+  it('without onCreateOption, only says there are no options', async () => {
+    const user = userEvent.setup()
+    renderSingleSelect()
+
+    await user.type(screen.getByRole('combobox'), 'Mango')
+
+    expect(screen.queryByRole('option')).not.toBeInTheDocument()
+    expect(screen.getByText('No options')).toBeInTheDocument()
   })
 })
