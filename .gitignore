@@ -24,3 +24,6 @@ yarn-debug.log*
 yarn-error.log*
 
 storybook-static
+
+# Claude Code: personal settings stay local
+.claude/settings.local.json
