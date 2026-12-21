@@ -7,6 +7,7 @@ import type {
 } from 'react'
 
 import Label from 'src/components/shared/Label'
+import SelectOption from 'src/components/shared/SelectOption'
 import Text from 'src/components/Text'
 import { useField } from 'src/hooks'
 import { capitalize, cx } from 'src/utils'
@@ -28,6 +29,11 @@ export type SelectProps<T> = {
   options: T[]
   getLabel: (option: T) => string
   getValue: (option: T) => string
+  /**
+   * Shown before the label of an option, in the list: an icon (`option => option.icon`, with
+   * `icon: <UserIcon />`) or a small avatar (`user => <Avatar size='small' width='20px' ... />`)
+   */
+  getPrefix?: (option: T) => React.ReactNode
   className?: string
   style?: CSSProperties
   variant?: 'simple' | 'null'
@@ -48,6 +54,7 @@ const SelectInner = <T extends object>({
   options,
   getLabel,
   getValue,
+  getPrefix,
   emptyOption,
   variant,
   className,
@@ -138,9 +145,12 @@ const SelectInner = <T extends object>({
                   key={getValue(option)}
                   value={getValue(option)}
                 >
-                  <SelectInput.ItemText>
-                    {getLabel(option)}
-                  </SelectInput.ItemText>
+                  {/* The prefix is outside ItemText: the field shows only the selected label */}
+                  <SelectOption prefix={getPrefix?.(option)}>
+                    <SelectInput.ItemText>
+                      {getLabel(option)}
+                    </SelectInput.ItemText>
+                  </SelectOption>
                   <SelectInput.ItemIndicator className={styles.check}>
                     <CheckIcon />
                   </SelectInput.ItemIndicator>

@@ -15,9 +15,11 @@ import { SmallButton } from './snippets'
 import { ButtonSizesDemo, ToggleScrollDemo } from './Demos'
 
 {/* The id keeps the page's URL (releases-v0-3-3--how-to-use), which the release notes link to.
-Don't change it when renaming the title. `yarn release:prepare` moves this page out of
-'Latest Release' when the next release comes out */}
-<Meta title='Latest Release/v0.3.3' id='releases-v0-3-3' />
+Don't change it when renaming the title */}
+{/* Tagged 'hidden': the sidebar shows the latest release and the major ones. This page is reached
+from the release notes and from the links at the bottom of the other release pages
+(see .storybook/manager.js) */}
+<Meta title='Releases/v0.3.3' id='releases-v0-3-3' tags={['hidden']} />
 
 <Doc>
   <DocHeader>

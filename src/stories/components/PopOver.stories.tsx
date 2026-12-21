@@ -7,6 +7,7 @@ import PopOver from 'src/components/PopOver'
 import Text from 'src/components/Text'
 import Flex from 'src/elements/Flex'
 import { CenterOnCanvas } from 'src/stories/decorators'
+import { figmaDesign } from 'src/stories/figma'
 
 const DotsIcon = () => <EllipsisVerticalIcon width={14} height={14} />
 
@@ -14,6 +15,7 @@ const meta = {
   title: 'Components/Overlays/PopOver',
   component: PopOver,
   parameters: {
+    design: figmaDesign('1840:119693'),
     docs: {
       description: {
         component:

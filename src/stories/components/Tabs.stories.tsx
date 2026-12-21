@@ -4,6 +4,7 @@ import Tabs from 'src/components/Tabs'
 import Text from 'src/components/Text'
 import Flex from 'src/elements/Flex'
 import { CenterOnCanvas } from 'src/stories/decorators'
+import { figmaDesign } from 'src/stories/figma'
 
 const tabContent = (label: string) => (
   <Flex key={label} direction='column' style={{ padding: '2rem' }}>
@@ -15,6 +16,7 @@ const meta = {
   title: 'Components/Navigation/Tabs',
   component: Tabs,
   parameters: {
+    design: figmaDesign('1840:118677'),
     docs: {
       description: {
         component:
@@ -80,6 +82,27 @@ export const ManyTabs: Story = {
     docs: {
       description: {
         story: 'Each child is the content of the tab with the same position in "tabs".',
+      },
+    },
+  },
+}
+
+export const DisabledTab: Story = {
+  args: {
+    tabs: [{ label: 'Overview' }, { label: 'Members' }, { label: 'Billing', disabled: true }],
+    children: ['Overview', 'Members', 'Billing'].map(tabContent),
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'A tab with `disabled: true` shows but can\'t be opened, with the mouse or the arrow keys.',
+      },
+      source: {
+        code: `
+<Tabs tabs={[{ label: 'Overview' }, { label: 'Members' }, { label: 'Billing', disabled: true }]}>
+  ...
+</Tabs>
+`,
       },
     },
   },

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { fn } from 'storybook/test'
 
 import TextArea, { TextAreaProps } from 'src/components/TextArea'
+import { figmaDesign } from 'src/stories/figma'
 
 // Keeps the typed value, so the textarea can be edited and the "value" control still works
 const Template = (args: TextAreaProps) => {
@@ -26,6 +27,7 @@ const meta = {
   component: TextArea,
   render: Template,
   parameters: {
+    design: figmaDesign('1840:119548'),
     docs: {
       description: {
         component:

@@ -5,6 +5,7 @@ import Button from 'src/components/Button'
 import Tooltip from 'src/components/Tooltip'
 import Flex from 'src/elements/Flex'
 import { CenterOnCanvas } from 'src/stories/decorators'
+import { figmaDesign } from 'src/stories/figma'
 
 const questionIcon = () => <CircleQuestionMarkIcon width='18' height='18' />
 
@@ -13,6 +14,7 @@ const meta = {
   component: Tooltip,
   decorators: [CenterOnCanvas],
   parameters: {
+    design: figmaDesign('1840:119633'),
     docs: {
       description: {
         component: 'Small, contextual element that appears when the user hovers over or focuses a particular piece of content. It consists of a small box of text with an arrow pointing to that content, and provides additional information or context to the user.',
@@ -36,6 +38,9 @@ const meta = {
     },
     delay: {
       control: 'number',
+    },
+    arrow: {
+      control: 'boolean',
     },
     children: {
       control: false,
@@ -96,6 +101,23 @@ export const Delay: Story = {
     docs: {
       description: {
         story: 'Use "delay" (in milliseconds) to wait before showing the tooltip, so it does not pop up while the cursor is just passing by.',
+      },
+    },
+  },
+}
+
+export const WithoutArrow: Story = {
+  args: {
+    arrow: false,
+    content: 'I have no arrow',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Use `arrow={false}` to hide the arrow that points to the element.',
+      },
+      source: {
+        code: "<Tooltip content='I have no arrow' arrow={false}>...</Tooltip>",
       },
     },
   },

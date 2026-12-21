@@ -3,11 +3,13 @@ import { fn } from 'storybook/test'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import Tag from 'src/components/Tag'
+import { figmaDesign } from 'src/stories/figma'
 
 const meta = {
   title: 'Components/Displays/Tag',
   component: Tag,
   parameters: {
+    design: figmaDesign('1840:118633'),
     docs: {
       description: {
         component: 'Tags are similar to the pills, but they are typically used to represent more complex, multi-word labels or categories. Each tag is typically displayed as a small, rectangular element with a text label. Like the pills, tags can be removed.'

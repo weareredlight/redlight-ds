@@ -4,6 +4,7 @@ import type { ToastOptions } from 'react-toastify'
 import alert, { ToastContainer } from 'src/components/Alert'
 import Button from 'src/components/Button'
 import { CenterOnCanvas } from 'src/stories/decorators'
+import { figmaDesign } from 'src/stories/figma'
 
 type AlertWrapperProps = {
   id: string
@@ -73,6 +74,7 @@ const meta = {
   component: AlertWrapper,
   decorators: [CenterOnCanvas],
   parameters: {
+    design: figmaDesign('747:3844'),
     docs: {
       description: {
         component: 'Feedback mechanism used to communicate important information to the user. It appears as a small, non-intrusive notification or "toaster" that appears on the screen, and provides information about an event or action that has occurred.'

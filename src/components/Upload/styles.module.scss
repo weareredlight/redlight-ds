@@ -101,6 +101,13 @@
     }
   }
 
+  // The error message in the large size; two classes win over the file name's `span` rule
+  .errorMsg {
+    @include typography.microCopy;
+    color: var(--colors-danger);
+    padding-left: 0;
+  }
+
   .fileNameBase {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -263,6 +270,19 @@
 
     &:hover .file img {
       opacity: 0.5;
+    }
+  }
+
+  // ===========================================================================
+  // ERROR
+  // ===========================================================================
+
+  :where(&).error {
+    border-color: var(--colors-danger);
+
+    // The "select file" button turns danger (see index.tsx): keep its red background
+    .trigger button {
+      background-color: var(--colors-danger);
     }
   }
 

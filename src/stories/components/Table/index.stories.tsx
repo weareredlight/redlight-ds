@@ -12,6 +12,7 @@ import { customTableColumns } from 'src/stories/components/Table/mockdata/custom
 import { defaultTableColumns } from 'src/stories/components/Table/mockdata/defaultTableMock'
 import { interactiveTableColumns } from 'src/stories/components/Table/mockdata/interactiveTableMock'
 import { sortedTableColumns, mockSortees } from 'src/stories/components/Table/mockdata/sortedTableMock'
+import { figmaDesign } from 'src/stories/figma'
 
 import {
   actionsTableSource,
@@ -33,6 +34,7 @@ const meta = {
   title: 'Components/Displays/Table',
   component: Table<TableMockType>,
   parameters: {
+    design: figmaDesign('1761:8427'),
     docs: {
       description: {
         component: 'The Table displays data in rows and columns. It is built on TanStack Table: you describe the columns with `createColumnHelper`, and each column can be sorted, filtered or render custom content.',

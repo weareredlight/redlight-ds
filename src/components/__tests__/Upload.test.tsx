@@ -114,4 +114,27 @@ describe('Upload', () => {
 
     expect(ref.current).toBe(screen.getByLabelText('Profile picture'))
   })
+
+  it('in the error state, is invalid, points to its message and turns its button danger', () => {
+    renderUpload({ state: 'error', errorMsg: 'The file is too big' })
+
+    const input = screen.getByLabelText('Profile picture')
+    expect(input).toBeInvalid()
+    expect(input).toHaveAccessibleDescription('The file is too big')
+    expect(screen.getByRole('button', { name: 'Browse' })).toHaveClass('danger')
+  })
+
+  it('in the large size, shows the error message in place of the description', () => {
+    renderUpload({ size: 'large', state: 'error', errorMsg: 'The file is too big' })
+
+    expect(screen.getByText('The file is too big')).toBeInTheDocument()
+    expect(screen.queryByText('PNG or JPG')).not.toBeInTheDocument()
+  })
+
+  it('shows no error message outside the error state', () => {
+    renderUpload({ errorMsg: 'The file is too big' })
+
+    expect(screen.queryByText('The file is too big')).not.toBeInTheDocument()
+    expect(screen.getByLabelText('Profile picture')).not.toBeInvalid()
+  })
 })

@@ -3,11 +3,13 @@ import { fn } from 'storybook/test'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import Pill from 'src/components/Pill'
+import { figmaDesign } from 'src/stories/figma'
 
 const meta = {
   title: 'Components/Displays/Pill',
   component: Pill,
   parameters: {
+    design: figmaDesign('1840:118658'),
     docs: {
       description: {
         component:

@@ -13,6 +13,8 @@ export type TooltipProps = {
   content: string
   side?: 'top' | 'right' | 'bottom' | 'left'
   delay?: number
+  /** Shows the arrow that points to the element. Defaults to true */
+  arrow?: boolean
   className?: string
   style?: CSSProperties
 }
@@ -22,6 +24,7 @@ const Tooltip = ({
   content,
   side = 'right',
   delay = 50,
+  arrow = true,
   className,
   style,
 }: TooltipProps) => (
@@ -43,7 +46,7 @@ const Tooltip = ({
           <Text variant='microCopy' color='white' className={styles.text}>
             {content}
           </Text>
-          <RadixTooltip.Arrow className={styles.arrow} width={11} height={5} />
+          {arrow && <RadixTooltip.Arrow className={styles.arrow} width={11} height={5} />}
         </RadixTooltip.Content>
       </RadixTooltip.Portal>
     </RadixTooltip.Root>

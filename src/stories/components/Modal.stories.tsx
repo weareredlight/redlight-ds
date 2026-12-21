@@ -9,6 +9,7 @@ import Input from 'src/components/Input'
 import Modal from 'src/components/Modal'
 import TextArea from 'src/components/TextArea'
 import { CenterOnCanvas } from 'src/stories/decorators'
+import { figmaDesign } from 'src/stories/figma'
 
 // Keeps the open state, so the button opens the modal and the "open" control still works
 const Template = (args: ModalProps) => {
@@ -36,6 +37,7 @@ const meta = {
   render: Template,
   decorators: [CenterOnCanvas],
   parameters: {
+    design: figmaDesign('1761:8407'),
     docs: {
       description: {
         component: 'Overlay window that appears in front of the main content of a page or application. Commonly used to display additional information or to prompt the user to perform an action or make a decision. It can be triggered by clicking a button or link.'

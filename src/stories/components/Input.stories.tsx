@@ -6,6 +6,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { InputProps } from 'src/components/Input'
 
 import Input from 'src/components/Input'
+import { figmaDesign } from 'src/stories/figma'
 
 // Keeps the typed value, so the input can be edited and the "value" control still works.
 // Input sends `null` when the field is cleared (and a number for type='number').
@@ -30,6 +31,10 @@ const meta = {
   component: Input,
   render: Template,
   parameters: {
+    design: [
+      figmaDesign('1840:118710', 'Input'),
+      figmaDesign('7332:933', 'Input (simple)'),
+    ],
     docs: {
       description: {
         component:

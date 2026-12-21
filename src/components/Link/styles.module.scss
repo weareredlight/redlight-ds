@@ -67,4 +67,17 @@
       outline: 1px solid var(--colors-primary600);
     }
   }
+
+  // ===========================================================================
+  // DISABLED (last, so it wins over danger and darkBackground)
+  // ===========================================================================
+
+  :where(&).disabled {
+    &, &:hover, &:active, &:focus {
+      color: var(--colors-neutral400);
+      text-decoration: none;
+      outline: none;
+      cursor: default;
+    }
+  }
 }

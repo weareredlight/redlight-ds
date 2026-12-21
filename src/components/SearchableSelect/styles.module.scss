@@ -1,5 +1,5 @@
 // =============================================================================
-// MULTI SELECT
+// SEARCHABLE SELECT
 // -----------------------------------------------------------------------------
 // Built on react-select with `unstyled`: react-select keeps only its layout
 // (flex, positions) and each part gets a class from this file through
@@ -50,7 +50,8 @@
     color: var(--colors-neutral);
   }
 
-  .input {
+  .input,
+  .singleValue {
     color: var(--colors-neutral800);
   }
 

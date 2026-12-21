@@ -4,11 +4,13 @@ import { fn } from 'storybook/test'
 
 import Radio from 'src/components/Radio'
 import Flex from 'src/elements/Flex'
+import { figmaDesign } from 'src/stories/figma'
 
 const meta = {
   title: 'Components/Data Input/Radio',
   component: Radio,
   parameters: {
+    design: figmaDesign('1840:118175'),
     docs: {
       description: {
         component:

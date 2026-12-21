@@ -5,6 +5,7 @@ import { fn } from 'storybook/test'
 import type { TimePickerProps } from 'src/components/TimePicker'
 
 import TimePicker, { PickerTypes } from 'src/components/TimePicker'
+import { figmaDesign } from 'src/stories/figma'
 
 // Current local time, as HH:mm
 const now = new Date().toTimeString().slice(0, 5)
@@ -31,6 +32,10 @@ const meta = {
   component: TimePicker,
   render: Template,
   parameters: {
+    design: [
+      figmaDesign('7316:416', 'Time'),
+      figmaDesign('7316:467', 'Duration'),
+    ],
     docs: {
       source: {
         excludeDecorators: true,

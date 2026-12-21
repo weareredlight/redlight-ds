@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { fn } from 'storybook/test'
 
 import MultiSelect, { MultiSelectProps } from 'src/components/MultiSelect'
+import { figmaDesign } from 'src/stories/figma'
 
 type Option = {
   value: string
@@ -35,7 +36,9 @@ const Template = (args: MultiSelectProps) => {
 }
 
 const meta = {
-  title: 'Components/Data Input/Multi Select',
+  title: 'Components/Data Input/Multi Select (Deprecated)',
+  // Keeps the address it had before the title changed, so links to it still work
+  id: 'components-data-input-multi-select',
   component: MultiSelect,
   render: Template,
   decorators: [
@@ -46,13 +49,14 @@ const meta = {
     ),
   ],
   parameters: {
+    design: figmaDesign('2981:1574'),
     layout: 'centered',
     docs: {
       source: {
         excludeDecorators: true,
       },
       description: {
-        component: 'MultiSelect is a dropdown that allows users to select or search for multiple options.'
+        component: '**Deprecated:** use [SearchableSelect](?path=/docs/components-data-input-searchable-select--how-to-use) with `isMulti`, which takes the same props. MultiSelect will be removed in 0.4.0.'
       },
     },
   },

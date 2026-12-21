@@ -2,11 +2,13 @@ import { Meta, StoryObj } from '@storybook/react-vite'
 
 import Link from 'src/components/Link'
 import { DarkBackgroundCanvas } from 'src/stories/decorators'
+import { figmaDesign } from 'src/stories/figma'
 
 const meta = {
   title: 'Components/General/Link',
   component: Link,
   parameters: {
+    design: figmaDesign('1840:118089'),
     docs: {
       description: {
         component:
@@ -35,6 +37,9 @@ const meta = {
       options: ['regular', 'small'],
     },
     openInNewTab: {
+      control: 'boolean',
+    },
+    disabled: {
       control: 'boolean',
     },
   },
@@ -111,4 +116,20 @@ export const DarkBackground: Story = {
     },
   },
   decorators: [DarkBackgroundCanvas],
+}
+
+export const Disabled: Story = {
+  args: {
+    disabled: true,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'A disabled link is greyed out and has no address, so it can\'t be followed or focused. Screen readers announce it as a disabled link.'
+      },
+      source: {
+        code: "<Link href='https://redlight.dev' disabled>Text Link</Link>",
+      },
+    },
+  },
 }

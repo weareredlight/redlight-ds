@@ -39,6 +39,18 @@
   }
 
   &:focus { background-color: var(--colors-primary300); }
+
+  // Last, so it wins over hover and focus: a disabled tab doesn't react
+  &[data-disabled] {
+    color: var(--colors-neutral400);
+    background-color: var(--colors-white);
+    cursor: default;
+
+    &[data-state="active"] {
+      color: var(--colors-primary400);
+      border-color: var(--colors-primary400);
+    }
+  }
 }
 
 .content {

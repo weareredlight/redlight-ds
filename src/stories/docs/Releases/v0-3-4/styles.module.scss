@@ -1,0 +1,72 @@
+// =============================================================================
+// v0.3.4 RELEASE PAGE
+// -----------------------------------------------------------------------------
+// The previews are .sb-unstyled, so the docs typography doesn't reach the live
+// components. Their own text (notes, labels) is styled here.
+// =============================================================================
+
+@use 'styles/typography';
+@use 'styles/media';
+
+// -----------------------------------------------------------------------------
+// Preview
+// -----------------------------------------------------------------------------
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-xxlg);
+  background: var(--colors-neutral100);
+  border-radius: var(--radii-md);
+  min-width: 0;
+
+  @include media.query(sm) {
+    padding: var(--space-lg);
+  }
+}
+
+.note {
+  @include typography.microCopy;
+  font-family: Roboto, sans-serif;
+  color: var(--colors-neutral700);
+}
+
+.chip {
+  align-self: flex-start;
+  font-family: monospace;
+  font-size: var(--fontSizes-xsm);
+  padding: 1px var(--space-xsm);
+  border-radius: var(--radii-full);
+  background: var(--colors-white);
+  color: var(--colors-neutral700);
+}
+
+// -----------------------------------------------------------------------------
+// Grid of examples
+// -----------------------------------------------------------------------------
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-xxlg);
+  align-items: start;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xsm);
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.tabContent {
+  @include typography.microCopy;
+  font-family: Roboto, sans-serif;
+  color: var(--colors-neutral700);
+}

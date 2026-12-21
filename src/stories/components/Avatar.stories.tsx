@@ -1,11 +1,13 @@
 import { Meta, StoryObj } from '@storybook/react-vite'
 
 import Avatar from 'src/components/Avatar'
+import { figmaDesign } from 'src/stories/figma'
 
 const meta = {
   title: 'Components/General/Avatar',
   component: Avatar,
   parameters: {
+    design: figmaDesign('1840:118345'),
     docs: {
       description: {
         component: 'An avatar is a visual representation of a user or entity.',

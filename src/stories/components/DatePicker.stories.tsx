@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { fn } from 'storybook/test'
 
 import DatePicker, { DatePickerProps } from 'src/components/DatePicker'
+import { figmaDesign } from 'src/stories/figma'
 
 const today = new Date().toISOString().split('T')[0]
 
@@ -35,6 +36,7 @@ const meta = {
     ),
   ],
   parameters: {
+    design: figmaDesign('7307:1038'),
     docs: {
       source: {
         excludeDecorators: true,

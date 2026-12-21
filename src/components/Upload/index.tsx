@@ -7,6 +7,8 @@ import type { ChangeEvent, CSSProperties } from 'react'
 
 import Button from 'src/components/Button'
 import Label from 'src/components/shared/Label'
+import Text from 'src/components/Text'
+import { useField } from 'src/hooks'
 import { cx } from 'src/utils'
 
 import styles from './styles.module.scss'
@@ -22,6 +24,9 @@ export type UploadProps = {
   onUpload?: (file: File) => void
   onClear?: () => void
   disabled?: boolean
+  /** "error" turns the field red and shows `errorMsg` */
+  state?: 'error' | 'null'
+  errorMsg?: string
   className?: string
   style?: CSSProperties
 }
@@ -39,6 +44,8 @@ const Upload = React.forwardRef(({
   onUpload,
   onClear,
   disabled,
+  state = 'null',
+  errorMsg,
   className,
   style,
   ...props
@@ -52,6 +59,14 @@ const Upload = React.forwardRef(({
   const extensionIndex = fileName.lastIndexOf('.')
   const fileBaseName = extensionIndex > 0 ? fileName.slice(0, extensionIndex) : fileName
   const fileNameExtension = extensionIndex > 0 ? fileName.slice(extensionIndex) : ''
+
+  const isError = state === 'error'
+  const { errorId, ariaProps } = useField(id, isError, Boolean(errorMsg))
+  const errorText = (isError && errorMsg) ? (
+    <Text id={errorId} color='danger' variant='microCopy' className={styles.errorMsg}>
+      {errorMsg}
+    </Text>
+  ) : null
 
   const fileInput = useRef<HTMLInputElement>(null)
   useImperativeHandle(ref, () => fileInput.current as HTMLInputElement)
@@ -84,8 +99,23 @@ const Upload = React.forwardRef(({
       {...props}
     >
       {size === 'normal' && <Label id={id} label={placeholder} className={styles.label} />}
-      <div className={cx(styles.upload, styles[size], disabled && styles.disabled)}>
-        <input className={styles.uploadInput} type='file' id={id} ref={fileInput} onChange={handleSelectedFile} disabled={disabled} />
+      <div
+        className={cx(
+          styles.upload,
+          styles[size],
+          disabled && styles.disabled,
+          isError && styles.error,
+        )}
+      >
+        <input
+          className={styles.uploadInput}
+          type='file'
+          id={id}
+          ref={fileInput}
+          onChange={handleSelectedFile}
+          disabled={disabled}
+          {...ariaProps}
+        />
         <div className={styles.file}>
           {fileUrl && isImage(fileExtension) ? (
             <img src={fileUrl} alt='file-preview' />
@@ -97,12 +127,16 @@ const Upload = React.forwardRef(({
               <span>{fileNameExtension}</span>
             </span>
           ) : (
-            <Label
-              id={id}
-              label={size === 'large' ? placeholder : undefined}
-              description={description}
-              className={styles.label}
-            />
+            <>
+              <Label
+                id={id}
+                label={size === 'large' ? placeholder : undefined}
+                // In the large size, the error message takes the place of the description
+                description={size === 'large' && errorText ? undefined : description}
+                className={styles.label}
+              />
+              {size === 'large' && errorText}
+            </>
           )}
         </div>
         {fileUrl && (
@@ -124,7 +158,7 @@ const Upload = React.forwardRef(({
         <label className={styles.trigger} htmlFor={id}>
           {size === 'normal' ? (
             <Button
-              variant='neutral'
+              variant={isError ? 'danger' : 'neutral'}
               onClick={selectFile}
               disabled={disabled}
               iconPosition={loading ? 'left' : undefined}
@@ -134,6 +168,8 @@ const Upload = React.forwardRef(({
           ) : null}
         </label>
       </div>
+      {/* In the large size it shows inside the field, or below it once a file is chosen */}
+      {(size === 'normal' || fileName) && errorText}
     </div>
   )
 })
