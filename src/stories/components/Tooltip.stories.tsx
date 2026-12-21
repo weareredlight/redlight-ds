@@ -39,6 +39,9 @@ const meta = {
     delay: {
       control: 'number',
     },
+    arrow: {
+      control: 'boolean',
+    },
     children: {
       control: false,
     },
@@ -98,6 +101,23 @@ export const Delay: Story = {
     docs: {
       description: {
         story: 'Use "delay" (in milliseconds) to wait before showing the tooltip, so it does not pop up while the cursor is just passing by.',
+      },
+    },
+  },
+}
+
+export const WithoutArrow: Story = {
+  args: {
+    arrow: false,
+    content: 'I have no arrow',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Use `arrow={false}` to hide the arrow that points to the element.',
+      },
+      source: {
+        code: "<Tooltip content='I have no arrow' arrow={false}>...</Tooltip>",
       },
     },
   },
