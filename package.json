@@ -108,6 +108,7 @@
     "react-toastify": "^10.0.4"
   },
   "devDependencies": {
+    "@storybook/addon-designs": "12.0.0",
     "@storybook/addon-docs": "10.6.2",
     "@storybook/react-vite": "10.6.2",
     "@swc/core": "^1.16.20",
