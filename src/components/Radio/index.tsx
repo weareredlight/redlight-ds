@@ -15,7 +15,7 @@ type RadioOwnProps = {
   value?: string
   checked?: boolean,
   disabled?: boolean
-  labelPosition?: string,
+  labelPosition?: 'left' | 'right',
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void,
   className?: string
   style?: CSSProperties

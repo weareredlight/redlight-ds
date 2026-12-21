@@ -20,7 +20,7 @@ type CheckboxOwnProps = {
   disabled?: boolean
   state?: 'error' | 'dirty' | 'null'
   errorMsg?: string
-  labelPosition?: string
+  labelPosition?: 'left' | 'right'
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
   className?: string
   style?: CSSProperties
