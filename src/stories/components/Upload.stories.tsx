@@ -3,11 +3,13 @@ import { fn } from 'storybook/test'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import Upload from 'src/components/Upload'
+import { figmaDesign } from 'src/stories/figma'
 
 const meta = {
   title: 'Components/Data Input/Upload',
   component: Upload,
   parameters: {
+    design: figmaDesign('1840:118954'),
     docs: {
       description: {
         component: 'The Upload component allows users to upload files. It consists of a file input and a button to trigger the file input.'

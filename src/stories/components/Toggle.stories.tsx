@@ -5,6 +5,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { ToggleProps } from 'src/components/Toggle'
 
 import Toggle from 'src/components/Toggle'
+import { figmaDesign } from 'src/stories/figma'
 
 // Keeps the on/off state, so the toggle can be clicked and the "value" control still works.
 // Toggle sends the new boolean in `e.target.value`.
@@ -29,6 +30,7 @@ const meta = {
   component: Toggle,
   render: Template,
   parameters: {
+    design: figmaDesign('1840:118240'),
     docs: {
       description: {
         component:

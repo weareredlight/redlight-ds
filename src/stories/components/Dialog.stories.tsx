@@ -8,6 +8,7 @@ import type { DialogProps } from 'src/components/Dialog'
 import Button from 'src/components/Button'
 import Dialog from 'src/components/Dialog'
 import { CenterOnCanvas } from 'src/stories/decorators'
+import { figmaDesign } from 'src/stories/figma'
 
 const buttonVariants = {
   confirm: 'primary',
@@ -48,6 +49,7 @@ const meta = {
   render: Template,
   decorators: [CenterOnCanvas],
   parameters: {
+    design: figmaDesign('2038:7952'),
     docs: {
       description: {
         component: 'A Dialog is a dedicated area within a user interface that presents important information, alerts, or interactive prompts to the user. It provides a separate and focused space to convey contextually relevant content or gather user input.'

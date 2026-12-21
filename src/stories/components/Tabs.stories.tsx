@@ -4,6 +4,7 @@ import Tabs from 'src/components/Tabs'
 import Text from 'src/components/Text'
 import Flex from 'src/elements/Flex'
 import { CenterOnCanvas } from 'src/stories/decorators'
+import { figmaDesign } from 'src/stories/figma'
 
 const tabContent = (label: string) => (
   <Flex key={label} direction='column' style={{ padding: '2rem' }}>
@@ -15,6 +16,7 @@ const meta = {
   title: 'Components/Navigation/Tabs',
   component: Tabs,
   parameters: {
+    design: figmaDesign('1840:118677'),
     docs: {
       description: {
         component:

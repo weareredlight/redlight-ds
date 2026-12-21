@@ -8,6 +8,7 @@ import Button from 'src/components/Button'
 import Pill from 'src/components/Pill'
 import Text from 'src/components/Text'
 import Flex from 'src/elements/Flex'
+import { figmaDesign } from 'src/stories/figma'
 
 // The simple examples read better at a typical content width
 const MaxWidth: Decorator = Story => <div style={{ width: '100%', maxWidth: 720 }}><Story /></div>
@@ -16,6 +17,7 @@ const meta = {
   title: 'Components/Displays/Accordion',
   component: Accordion,
   parameters: {
+    design: figmaDesign('4850:5751'),
     docs: {
       description: {
         component:

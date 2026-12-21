@@ -2,11 +2,13 @@ import { Meta, StoryObj } from '@storybook/react-vite'
 
 import Link from 'src/components/Link'
 import { DarkBackgroundCanvas } from 'src/stories/decorators'
+import { figmaDesign } from 'src/stories/figma'
 
 const meta = {
   title: 'Components/General/Link',
   component: Link,
   parameters: {
+    design: figmaDesign('1840:118089'),
     docs: {
       description: {
         component:

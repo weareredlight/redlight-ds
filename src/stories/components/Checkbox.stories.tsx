@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { fn } from 'storybook/test'
 
 import Checkbox, { CheckboxProps } from 'src/components/Checkbox'
+import { figmaDesign } from 'src/stories/figma'
 
 // Keeps the checked state, so the checkbox can be clicked and the "checked" control still works
 const Template = (args: CheckboxProps) => {
@@ -26,6 +27,7 @@ const meta = {
   component: Checkbox,
   render: Template,
   parameters: {
+    design: figmaDesign('1840:118110'),
     docs: {
       description: {
         component:

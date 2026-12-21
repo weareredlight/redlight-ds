@@ -3,16 +3,13 @@ import { ChevronLeftIcon, ChevronRightIcon, PlusIcon } from 'lucide-react'
 
 import Button from 'src/components/Button'
 import Flex from 'src/elements/Flex'
+import { figmaDesign } from 'src/stories/figma'
 
 const meta = {
   title: 'Components/General/Button',
   component: Button,
   parameters: {
-    // The Button component set in Figma, shown in the Design tab (@storybook/addon-designs)
-    design: {
-      type: 'figma',
-      url: 'https://www.figma.com/design/DnBNWstPfeVtmJNqI29ORj/Design-System?node-id=1840-117364',
-    },
+    design: figmaDesign('1840:117364'),
     docs: {
       description: {
         component: 'Buttons are clickable elements that are used to trigger actions. They communicate calls to action to the user and allow users to interact with pages in a variety of ways. Button labels express what action will occur when the user interacts with it.'

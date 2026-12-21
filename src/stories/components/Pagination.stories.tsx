@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { fn } from 'storybook/test'
 
 import Pagination, { PaginationProps } from 'src/components/Pagination'
+import { figmaDesign } from 'src/stories/figma'
 
 // Keeps the current page, so the pagination can be clicked and its control still works
 const Template = (args: PaginationProps) => {
@@ -40,6 +41,7 @@ const meta = {
   component: Pagination,
   render: Template,
   parameters: {
+    design: figmaDesign('1840:119657'),
     docs: {
       description: {
         component:

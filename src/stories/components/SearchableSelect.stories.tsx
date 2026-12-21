@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 import { fn } from 'storybook/test'
 
 import SearchableSelect, { SearchableSelectProps } from 'src/components/SearchableSelect'
+import { figmaDesign } from 'src/stories/figma'
 
 const mockOptions = [
   { value: 'option1', label: 'Option 1' },
@@ -80,12 +81,8 @@ const meta = {
     ),
   ],
   parameters: {
+    design: figmaDesign('2981:1574'),
     layout: 'centered',
-    // The SearchableSelect set in Figma, shown in the Design tab (@storybook/addon-designs)
-    design: {
-      type: 'figma',
-      url: 'https://www.figma.com/design/DnBNWstPfeVtmJNqI29ORj/Design-System?node-id=2981-1574',
-    },
     docs: {
       source: {
         excludeDecorators: true,

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { fn } from 'storybook/test'
 
 import Select, { SelectProps } from 'src/components/Select'
+import { figmaDesign } from 'src/stories/figma'
 
 type Option = {
   value: string
@@ -39,6 +40,7 @@ const meta = {
   component: Select<Option>,
   render: Template,
   parameters: {
+    design: figmaDesign('1840:119290'),
     docs: {
       description: {
         component:

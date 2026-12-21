@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { fn } from 'storybook/test'
 
 import MultiSelect, { MultiSelectProps } from 'src/components/MultiSelect'
+import { figmaDesign } from 'src/stories/figma'
 
 type Option = {
   value: string
@@ -48,6 +49,7 @@ const meta = {
     ),
   ],
   parameters: {
+    design: figmaDesign('2981:1574'),
     layout: 'centered',
     docs: {
       source: {
