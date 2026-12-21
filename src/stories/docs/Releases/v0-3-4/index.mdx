@@ -1,0 +1,75 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import ReleaseNav from '../ReleaseNav'
+
+import {
+  Doc,
+  DocHeader,
+  DocBody,
+  DocCodeBlock,
+  DocSeparator
+} from 'src/stories/docs/document';
+
+import {
+  FigmaStates, MultiSelectMigration, OptionPrefix, SearchableSelectSnippet
+} from './snippets'
+
+import { FigmaStatesDemo, OptionPrefixDemo, SearchableSelectDemo } from './Demos'
+
+{/* The id keeps the page's URL (releases-v0-3-4--how-to-use), which the release notes link to.
+Don't change it when renaming the title. `yarn release:prepare` moves this page out of
+'Latest Release' when the next release comes out */}
+<Meta title='Latest Release/v0.3.4' id='releases-v0-3-4' />
+
+<Doc>
+  <DocHeader>
+    <h2>What's new in 0.3.4</h2>
+    <p>Release 0.3.4</p>
+  </DocHeader>
+
+  <DocBody>
+    <h3>SearchableSelect, and the components closer to Figma</h3>
+    <p>A new <code>SearchableSelect</code> filters its options as you type, picks one or several, and can add an item that isn't in the list. It replaces <code>MultiSelect</code>, now deprecated. Options can start with an icon or an avatar, a few states from Figma reach the code, and every component's stories show its Figma design. Everything on this page is live: these are the components of this version.</p>
+    <p>The full list of changes is in the <a href="https://github.com/weareredlight/redlight-ds/releases/tag/0.3.4" target='_blank'>release notes</a>.</p>
+    <br />
+    <DocSeparator />
+    <br />
+
+    <span className="sub-heading">New: SearchableSelect</span>
+    <p>Type in the field to filter the options. It picks one option by default, with <code>value</code> a string or <code>null</code>, or several with <code>isMulti</code>, with <code>value</code> an array, a counter or <code>hasPills</code>. With <code>onCreateOption</code>, users can add an item that isn't in the options: the list ends with <code>Add "…"</code>, and the app adds the item. For a short list with no search, <code>Select</code> stays the same. See it in the <a href="./?path=/docs/components-data-input-searchable-select--how-to-use" target='_top'>SearchableSelect docs</a>.</p>
+    <SearchableSelectDemo />
+    <DocCodeBlock code={SearchableSelectSnippet} language='tsx' />
+    <br />
+    <DocSeparator />
+    <br />
+
+    <span className="sub-heading">MultiSelect is deprecated</span>
+    <p><code>MultiSelect</code> still works, with the same props and the same look, but it is now a <code>SearchableSelect</code> with <code>isMulti</code>, and will be removed in 0.4.0. Swapping it takes one word and the same props; <code>getLabel</code> becomes optional.</p>
+    <DocCodeBlock code={MultiSelectMigration} language='tsx' />
+    <br />
+    <DocSeparator />
+    <br />
+
+    <span className="sub-heading">An icon or an avatar before each option</span>
+    <p><code>Select</code> and <code>SearchableSelect</code> take <code>getPrefix</code>, which shows what it returns before the label of each option in the list: an icon, at 14px as in Figma, or a small <code>Avatar</code>. The field shows only the label of the selected option, and screen readers read only the label.</p>
+    <OptionPrefixDemo />
+    <DocCodeBlock code={OptionPrefix} language='tsx' />
+    <br />
+    <DocSeparator />
+    <br />
+
+    <span className="sub-heading">States from Figma</span>
+    <p>Some states were in the Figma components but not in code. <code>Upload</code> has an error state, with <code>state='error'</code> and <code>errorMsg</code> like the other fields. <code>Link</code> takes <code>disabled</code>. A tab can be <code>disabled</code>. <code>Tooltip</code> takes <code>arrow={'{false}'}</code> to hide its arrow.</p>
+    <FigmaStatesDemo />
+    <DocCodeBlock code={FigmaStates} language='tsx' />
+    <br />
+    <DocSeparator />
+    <br />
+
+    <span className="sub-heading">The Figma design next to every story</span>
+    <p>Like the Button in 0.3.3, the stories of every component in Figma have a <b>Design</b> tab, next to Controls, with that component from the Figma design system. Input and TimePicker show their two Figma components. Seeing it needs access to the Figma file.</p>
+  </DocBody>
+</Doc>
+
+{/* Outside the page's card, below it */}
+<ReleaseNav current='0.3.4' />
