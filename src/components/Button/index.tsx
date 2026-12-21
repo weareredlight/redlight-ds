@@ -8,7 +8,7 @@ import { cx } from 'src/utils'
 import styles from './styles.module.scss'
 
 type ButtonVariant = 'neutral' | 'primary' | 'secondary' | 'tertiary' | 'textOnly' | 'danger' | 'success'
-type ButtonSize = 'normal' | 'large'
+type ButtonSize = 'small' | 'normal' | 'large'
 type ButtonIconPosition = 'left' | 'right' | 'iconOnly' | 'null'
 
 type ButtonOwnProps = {

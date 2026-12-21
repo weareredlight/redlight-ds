@@ -8,6 +8,11 @@ const meta = {
   title: 'Components/General/Button',
   component: Button,
   parameters: {
+    // The Button component set in Figma, shown in the Design tab (@storybook/addon-designs)
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/DnBNWstPfeVtmJNqI29ORj/Design-System?node-id=1840-117364',
+    },
     docs: {
       description: {
         component: 'Buttons are clickable elements that are used to trigger actions. They communicate calls to action to the user and allow users to interact with pages in a variety of ways. Button labels express what action will occur when the user interacts with it.'
@@ -35,7 +40,7 @@ const meta = {
     },
     size: {
       control: 'radio',
-      options: ['normal', 'large']
+      options: ['small', 'normal', 'large']
     },
     onClick: {
       control: false,
@@ -216,6 +221,15 @@ export const AllVariants: Story = {
   },
   render: () => (
     <Flex direction='column' align='start' gap='lg' wrap>
+      <Flex gap='xxsm' justify='start'>
+        <Button variant='primary' size='small'>Button</Button>
+        <Button variant='secondary' size='small'>Button</Button>
+        <Button variant='tertiary' size='small'>Button</Button>
+        <Button variant='neutral' size='small'>Button</Button>
+        <Button variant='danger' size='small'>Button</Button>
+        <Button variant='success' size='small'>Button</Button>
+        <Button variant='textOnly' size='small'>Button</Button>
+      </Flex>
       <Flex gap='xxsm' justify='start'>
         <Button variant='primary'>Button</Button>
         <Button variant='secondary'>Button</Button>

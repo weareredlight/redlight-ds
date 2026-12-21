@@ -1,0 +1,57 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import ReleaseNav from '../ReleaseNav'
+
+import {
+  Doc,
+  DocHeader,
+  DocBody,
+  DocCodeBlock,
+  DocSeparator
+} from 'src/stories/docs/document';
+
+import { SmallButton } from './snippets'
+
+import { ButtonSizesDemo, ToggleScrollDemo } from './Demos'
+
+{/* The id keeps the page's URL (releases-v0-3-3--how-to-use), which the release notes link to.
+Don't change it when renaming the title. `yarn release:prepare` moves this page out of
+'Latest Release' when the next release comes out */}
+<Meta title='Latest Release/v0.3.3' id='releases-v0-3-3' />
+
+<Doc>
+  <DocHeader>
+    <h2>What's new in 0.3.3</h2>
+    <p>Release 0.3.3</p>
+  </DocHeader>
+
+  <DocBody>
+    <h3>A small Button, and Storybook linked to Figma</h3>
+    <p><code>Button</code> gets a small size, the same as the Small Button in Figma. The Button stories now show the Figma design next to the component, and the <code>Toggle</code> thumb no longer jitters while scrolling. Everything on this page is live: these are the components of this version.</p>
+    <p>The full list of changes is in the <a href="https://github.com/weareredlight/redlight-ds/releases/tag/0.3.3" target='_blank'>release notes</a>.</p>
+    <br />
+    <DocSeparator />
+    <br />
+
+    <span className="sub-heading">Button: a small size</span>
+    <p><code>size</code> now takes <code>'small'</code>: 12px regular text, 4px 8px padding and 14px icons. An icon-only small button is 26px square. Nothing changes for <code>'normal'</code>, the default, or <code>'large'</code>.</p>
+    <ButtonSizesDemo />
+    <DocCodeBlock code={SmallButton} language='tsx' />
+    <br />
+    <DocSeparator />
+    <br />
+
+    <span className="sub-heading">The design next to the story</span>
+    <p>The <a href="./?path=/story/components-general-button--default" target='_top'>Button stories</a> have a <b>Design</b> tab, next to Controls, with the Button component from the Figma design system. Seeing it needs access to the Figma file. In Figma, the Button's description has the import and how its properties map to the props, and links back to Storybook.</p>
+    <br />
+    <DocSeparator />
+    <br />
+
+    <span className="sub-heading">Fixed: the Toggle thumb</span>
+    <p>While a page scrolled fast, the <code>Toggle</code> thumb moved a pixel up and down inside its track. It now stays in place. It looks and animates the same as before.</p>
+    <ToggleScrollDemo />
+  </DocBody>
+</Doc>
+
+{/* Outside the page's card, below it */}
+<ReleaseNav current='0.3.3' />

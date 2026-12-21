@@ -15,7 +15,7 @@ const config: StorybookConfig = {
     },
     check: false,
   },
-  addons: ['@storybook/addon-docs'],
+  addons: ['@storybook/addon-docs', '@storybook/addon-designs'],
   staticDirs: ['./public'],
   docs: {
     defaultName: 'How to use',

@@ -36,18 +36,23 @@
 // THUMB
 // =============================================================================
 
+// Pinned at whole-pixel offsets inside the track, and no `will-change`: a
+// permanent compositor layer gets pixel-snapped apart from the track, so the
+// thumb jittered vertically while scrolling fast. The transition still
+// promotes it to a layer, but only while it animates.
 .thumb {
   display: block;
+  position: absolute;
+  top: 2px;
+  left: 2px;
   width: 12px;
   height: 12px;
   background-color: var(--colors-onPrimary);
   border-radius: var(--radii-full);
   transition: transform 100ms;
-  transform: translateX(2px);
-  will-change: transform;
 
   &[data-state="checked"] {
-    transform: translateX(14px);
+    transform: translateX(12px);
   }
 }
 
@@ -66,14 +71,28 @@
   outline: 1px solid transparent;
   cursor: pointer;
 
-  &:hover { background-color: var(--colors-neutral600); }
-  &:focus { background-color: var(--colors-neutral700); }
+  &:hover {
+    background-color: var(--colors-neutral600);
+  }
+
+  &:focus {
+    background-color: var(--colors-neutral700);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--colors-primary300);
+  }
 
   &[data-state="checked"] {
     background-color: var(--colors-primary);
 
-    &:hover { background-color: var(--colors-primary600); }
-    &:focus { background-color: var(--colors-primary700); }
+    &:hover {
+      background-color: var(--colors-primary600);
+    }
+
+    &:focus {
+      background-color: var(--colors-primary700);
+    }
   }
 
   // ===========================================================================
@@ -91,8 +110,12 @@
   :where(&).stateDisabled {
     background-color: var(--colors-neutral300);
 
-    .thumb { background-color: var(--colors-neutral400); }
+    .thumb {
+      background-color: var(--colors-neutral400);
+    }
 
-    &[data-state="checked"] { background-color: var(--colors-neutral300); }
+    &[data-state="checked"] {
+      background-color: var(--colors-neutral300);
+    }
   }
 }

@@ -1,0 +1,78 @@
+// =============================================================================
+// v0.3.3 RELEASE PAGE
+// -----------------------------------------------------------------------------
+// The previews are .sb-unstyled, so the docs typography doesn't reach the live
+// components. Their own text (notes, labels) is styled here.
+// =============================================================================
+
+@use 'styles/typography';
+@use 'styles/media';
+
+// -----------------------------------------------------------------------------
+// Preview
+// -----------------------------------------------------------------------------
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-xxlg);
+  background: var(--colors-neutral100);
+  border-radius: var(--radii-md);
+  min-width: 0;
+
+  @include media.query(sm) {
+    padding: var(--space-lg);
+  }
+}
+
+.note {
+  @include typography.microCopy;
+  font-family: Roboto, sans-serif;
+  color: var(--colors-neutral700);
+}
+
+.chip {
+  font-family: monospace;
+  font-size: var(--fontSizes-xsm);
+  padding: 1px var(--space-xsm);
+  border-radius: var(--radii-full);
+  background: var(--colors-white);
+  color: var(--colors-neutral700);
+}
+
+// -----------------------------------------------------------------------------
+// Button sizes
+// -----------------------------------------------------------------------------
+
+.sizes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.sizeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xsm);
+
+  .chip {
+    min-width: 120px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Toggle
+// -----------------------------------------------------------------------------
+
+.scroller {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-height: 120px;
+  overflow-y: auto;
+  padding: var(--space-xsm);
+  background: var(--colors-white);
+  border-radius: var(--radii-sm);
+}

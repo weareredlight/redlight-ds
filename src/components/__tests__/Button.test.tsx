@@ -45,6 +45,12 @@ describe('Button', () => {
     expect(button).toHaveClass('button', 'danger', 'large')
   })
 
+  it('applies the small size class, also to an icon-only button', () => {
+    render(<Button size='small' iconComponent={PlusIcon} aria-label='Add' />)
+
+    expect(screen.getByRole('button', { name: 'Add' })).toHaveClass('small', 'iconOnly')
+  })
+
   it('renders a forwardRef icon component, like the Lucide icons', () => {
     render(<Button iconComponent={PlusIcon} aria-label='Add' />)
 
