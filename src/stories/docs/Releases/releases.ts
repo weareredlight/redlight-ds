@@ -9,6 +9,7 @@ type Release = {
 }
 
 export const RELEASES: Release[] = [
+  { version: '0.3.3', title: 'A small Button, and Storybook linked to Figma' },
   { version: '0.3.2', title: 'Pick a month, a year or a week, and type the year again' },
   { version: '0.3.1', title: 'Dark mode, keyboard-friendly checkboxes, and Next.js App Router ready' },
   { version: '0.3.0', title: 'Form fields that work with form libraries and screen readers', major: true },

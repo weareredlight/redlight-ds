@@ -23,9 +23,11 @@ import {
 } from './Demos'
 
 {/* The id keeps the page's URL (releases-v0-3-2--how-to-use), which the release notes link to.
-Don't change it when renaming the title. When the next release comes out, move this page to
-'Releases/v0.3.2' with tags={['hidden']}, like 0.3.1. Major releases (0.x.0) go to 'Major Releases' instead */}
-<Meta title='Latest Release/v0.3.2' id='releases-v0-3-2' />
+Don't change it when renaming the title */}
+{/* Tagged 'hidden': the sidebar shows the latest release and the major ones. This page is reached
+from the release notes and from the links at the bottom of the other release pages
+(see .storybook/manager.js) */}
+<Meta title='Releases/v0.3.2' id='releases-v0-3-2' tags={['hidden']} />
 
 <Doc>
   <DocHeader>
